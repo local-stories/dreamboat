@@ -1,0 +1,835 @@
+<title>MarAmor — Аренда яхты Intermare 37</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* Layout: full-bleed heroes, card grids, sticky nav, location block */
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --fg: #1A1E2E;
+  --fg-muted: #6B7591;
+  --primary: #0A3D6B;
+  --accent: #C8963E;
+  --border: rgba(0,0,0,0.08);
+  --radius: 12px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1520;--surface:#152033;--fg:#E8E4DC;--fg-muted:#8E9BAE;
+    --primary:#4A9FD0;--accent:#D4A44E;--border:rgba(255,255,255,.08);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1520;--surface:#152033;--fg:#E8E4DC;--fg-muted:#8E9BAE;
+  --primary:#4A9FD0;--accent:#D4A44E;--border:rgba(255,255,255,.08);color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--font-body);background:var(--bg);color:var(--fg);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;line-height:1.6;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);z-index:101;background:var(--surface);
+}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding-top:16px;padding-bottom:16px;
+  padding-left:max(24px,env(safe-area-inset-left,0px));
+  padding-right:max(24px,env(safe-area-inset-right,0px));
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+}
+.nav-logo{font-family:var(--font-display);font-size:1.6rem;font-weight:400;letter-spacing:.04em;color:var(--primary);cursor:pointer;white-space:nowrap}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:.78rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:var(--fg-muted);transition:color .2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--primary)}
+.nav-cta{background:var(--accent);color:#fff;border:none;padding:9px 20px;border-radius:100px;font-family:var(--font-body);font-size:.8rem;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;transition:opacity .2s;flex-shrink:0}
+.nav-cta:hover{opacity:.85}
+@media(max-width:620px){.nav-links{display:none}.nav-logo{font-size:1.3rem}}
+
+/* HERO */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.sub-hero{position:relative;height:62vh;display:flex;align-items:flex-end;overflow:hidden;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,24,50,.82) 0%,rgba(10,24,50,.2) 55%,transparent 100%)}
+.hero-content{position:relative;z-index:2;padding:72px max(32px,env(safe-area-inset-left,0px));color:#fff;max-width:700px}
+.hero-eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.5rem,7vw,5.2rem);font-weight:300;line-height:1.08;text-wrap:balance;margin-bottom:18px}
+.hero-sub{font-size:1.05rem;line-height:1.75;color:rgba(255,255,255,.85);max-width:500px;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn-primary{background:var(--accent);color:#fff;padding:13px 26px;border-radius:100px;font-weight:500;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:opacity .2s}
+.btn-primary:hover{opacity:.85}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:13px 26px;border-radius:100px;font-weight:500;font-size:.9rem;text-decoration:none;cursor:pointer;font-family:var(--font-body);transition:all .2s}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.btn-wa{background:#25D366;color:#fff;padding:13px 26px;border-radius:100px;font-weight:600;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:opacity .2s}
+.btn-wa:hover{opacity:.9}
+
+/* SECTION */
+.section{padding:80px 0}
+.section-label{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-title{font-family:var(--font-display);font-size:clamp(1.9rem,5vw,3.4rem);font-weight:400;line-height:1.1;text-wrap:balance;color:var(--fg);margin-bottom:18px}
+.section-lead{font-size:1.05rem;line-height:1.75;color:var(--fg-muted);max-width:580px}
+
+/* SERVICE CARDS */
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+@media(max-width:680px){.services-grid{grid-template-columns:1fr}}
+.service-card{position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;display:block;text-decoration:none;aspect-ratio:4/3}
+.service-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.service-card:hover img{transform:scale(1.04)}
+.service-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,24,50,.82) 0%,rgba(10,24,50,.1) 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#fff;transition:background .3s}
+.service-card:hover .service-overlay{background:linear-gradient(to top,rgba(10,24,50,.9) 0%,rgba(10,24,50,.3) 55%)}
+.sc-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.sc-title{font-family:var(--font-display);font-size:1.9rem;font-weight:400;margin-bottom:6px}
+.sc-desc{font-size:.88rem;color:rgba(255,255,255,.8);margin-bottom:12px}
+.sc-link{font-size:.82rem;font-weight:500;color:#fff}
+
+/* SPECS */
+.specs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:44px;background:var(--border);border-radius:var(--radius);overflow:hidden}
+@media(max-width:680px){.specs-grid{grid-template-columns:repeat(2,1fr)}}
+.spec-item{background:var(--surface);padding:28px 20px;text-align:center}
+.spec-value{font-family:var(--font-display);font-size:2.4rem;font-weight:300;color:var(--primary);line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.spec-unit{font-size:.9rem;font-weight:300}
+.spec-label{font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted)}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:680px){.two-col{grid-template-columns:1fr;gap:28px}}
+.two-col img{width:100%;height:380px;object-fit:cover;border-radius:var(--radius)}
+
+/* CHECKLIST */
+.checklist{list-style:none;display:flex;flex-direction:column;gap:11px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;color:var(--fg-muted);font-size:.93rem}
+.checklist li::before{content:"✓";color:var(--accent);font-weight:600;flex-shrink:0;margin-top:1px}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:44px}
+@media(max-width:560px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+.gallery-item{aspect-ratio:1;overflow:hidden;border-radius:8px}
+.gallery-item.tall{aspect-ratio:2/3}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.gallery-item:hover img{transform:scale(1.06)}
+
+/* INCLUDES */
+.includes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+@media(max-width:680px){.includes-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.includes-grid{grid-template-columns:1fr}}
+.include-item{display:flex;flex-direction:column;gap:9px;padding:26px 22px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border)}
+.include-icon{font-size:1.4rem;line-height:1}
+.include-title{font-weight:600;font-size:.9rem;color:var(--fg)}
+.include-desc{font-size:.84rem;color:var(--fg-muted);line-height:1.6}
+
+/* OCCASIONS */
+.occasions-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:44px}
+@media(max-width:560px){.occasions-grid{grid-template-columns:1fr}}
+.occasion-item{background:var(--surface);padding:36px 28px}
+.occasion-icon{font-size:1.8rem;margin-bottom:14px}
+.occasion-title{font-family:var(--font-display);font-size:1.5rem;font-weight:400;margin-bottom:10px}
+.occasion-desc{font-size:.9rem;color:var(--fg-muted);line-height:1.7}
+
+/* ROUTE TIMELINE */
+.route-section{padding:80px 0;position:relative;overflow:hidden}
+.route-section::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 20%,rgba(10,61,107,.04) 0%,transparent 50%),radial-gradient(circle at 90% 70%,rgba(200,150,62,.04) 0%,transparent 50%);pointer-events:none}
+.route-deco{position:absolute;border-radius:50%;border:1.5px solid var(--border);pointer-events:none}
+.route-deco-1{width:420px;height:420px;top:-80px;right:-120px;opacity:.5}
+.route-deco-2{width:260px;height:260px;bottom:40px;left:-80px;opacity:.4}
+.route-timeline{position:relative;margin-top:52px;display:flex;flex-direction:column;gap:0}
+.route-line-wrap{position:absolute;left:28px;top:28px;bottom:28px;width:2px;display:flex;flex-direction:column}
+@media(min-width:600px){.route-line-wrap{left:36px}}
+.route-line-track{flex:1;background:linear-gradient(to bottom,var(--border),var(--primary),var(--border));opacity:.5;border-radius:2px}
+.route-stop{display:grid;grid-template-columns:60px 1fr;gap:0 24px;align-items:start;padding:20px 0;position:relative}
+@media(min-width:600px){.route-stop{grid-template-columns:76px 1fr;gap:0 32px}}
+.route-dot-col{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+.route-dot{width:14px;height:14px;border-radius:50%;background:var(--primary);border:2.5px solid var(--bg);box-shadow:0 0 0 2px var(--primary);flex-shrink:0;margin-top:12px}
+.route-stop:first-child .route-dot{background:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.route-stop:last-child .route-dot{background:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.route-content{display:flex;gap:20px;align-items:flex-start;padding-bottom:16px}
+@media(min-width:540px){.route-content{gap:28px}}
+.route-photo-wrap{flex-shrink:0}
+.route-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);box-shadow:0 4px 16px rgba(0,0,0,.12);display:block}
+@media(min-width:540px){.route-photo{width:120px;height:120px}}
+@media(min-width:800px){.route-photo{width:140px;height:140px}}
+.route-text{padding-top:8px;min-width:0}
+.route-name{font-family:var(--font-display);font-size:1.35rem;font-weight:400;color:var(--fg);margin-bottom:6px;line-height:1.15}
+@media(min-width:600px){.route-name{font-size:1.6rem}}
+.route-desc{font-size:.9rem;color:var(--fg-muted);line-height:1.72}
+.route-tag{display:inline-block;margin-top:10px;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:3px 10px;border-radius:100px}
+
+/* KARAOKE BLOCK */
+.karaoke-block{background:var(--primary);border-radius:var(--radius);overflow:hidden;padding:52px 44px;position:relative}
+@media(max-width:600px){.karaoke-block{padding:36px 24px}}
+.karaoke-inner{display:flex;align-items:center;gap:44px;position:relative;z-index:2}
+@media(max-width:720px){.karaoke-inner{flex-direction:column;gap:28px}}
+.karaoke-features{display:flex;flex-direction:column;gap:12px}
+.karaoke-feat{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.85);font-size:.9rem}
+.karaoke-feat span{font-size:1.1rem;width:24px;text-align:center}
+.karaoke-photo-wrap{flex-shrink:0;width:420px;max-width:100%}
+.karaoke-photo-wrap img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.18);display:block}
+@media(max-width:720px){.karaoke-photo-wrap{width:100%;max-width:400px;margin:0 auto}}
+@media(prefers-color-scheme:dark){.karaoke-block{background:var(--surface);border:1px solid var(--border)}}
+:root[data-theme="dark"] .karaoke-block{background:var(--surface);border:1px solid var(--border)}
+
+/* ROUTE MOBILE OVERRIDES */
+@media(max-width:599px){
+  .route-section .section-label{font-size:1.6rem;font-weight:400;letter-spacing:.01em;text-transform:none;font-family:var(--font-display);margin-bottom:12px;color:var(--fg)}
+  .route-section .section-title{display:none}
+  .route-section .section-lead{margin-bottom:0}
+  .route-content{flex-direction:column;gap:12px;align-items:flex-start}
+  .route-photo-wrap{align-self:flex-start}
+  .route-text{padding-top:0}
+}
+
+/* COOK BLOCK */
+.cook-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;position:relative}
+.cook-inner{padding:52px 44px;text-align:center;position:relative;z-index:1}
+@media(max-width:600px){.cook-inner{padding:36px 24px}}
+.cook-block::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(10,61,107,.06) 0%,transparent 60%);pointer-events:none}
+.cook-emoji{font-size:3rem;margin-bottom:16px;display:block}
+.cook-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:0}
+.cook-tag{background:var(--bg);border:1px solid var(--border);padding:8px 16px;border-radius:100px;font-size:.82rem;color:var(--fg-muted);display:flex;align-items:center;gap:6px}
+
+/* PRICING */
+.pricing-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:44px}
+.pricing-card{background:var(--surface);padding:32px 24px;position:relative}
+.pricing-card.featured{background:var(--primary)}
+.pricing-name{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.pricing-card.featured .pricing-name{color:rgba(255,255,255,.65)}
+.pricing-price{font-family:var(--font-display);font-size:2.6rem;font-weight:300;color:var(--fg);line-height:1;font-variant-numeric:tabular-nums;margin-bottom:3px}
+.pricing-card.featured .pricing-price{color:#fff}
+.pricing-per{font-size:.82rem;color:var(--fg-muted);margin-bottom:0}
+.pricing-card.featured .pricing-per{color:rgba(255,255,255,.65)}
+
+/* INCLUDED BADGE */
+.all-inc-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:10px 20px;border-radius:100px;font-size:.82rem;font-weight:600;letter-spacing:.04em;margin-bottom:28px}
+.inc-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:0}
+.inc-tag{background:var(--surface);border:1px solid var(--border);padding:7px 14px;border-radius:100px;font-size:.8rem;color:var(--fg-muted);display:flex;align-items:center;gap:6px}
+
+/* LOCATION SECTION */
+.location-section{padding:80px 0}
+.location-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-top:44px}
+.location-map-bg{
+  height:220px;background:linear-gradient(135deg,#B8D4E8 0%,#8BBCCE 30%,#6AA3BA 60%,#5494AA 100%);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.map-graphic{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.map-pin{display:flex;flex-direction:column;align-items:center;gap:0;z-index:2;position:relative}
+.map-pin-dot{width:22px;height:22px;background:var(--accent);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.map-pin-line{width:2px;height:18px;background:var(--accent)}
+.map-pin-shadow{width:12px;height:4px;background:rgba(0,0,0,.2);border-radius:50%;margin-top:-2px}
+.map-label{position:absolute;top:50%;left:50%;transform:translate(-20px,-56px);background:white;padding:6px 12px;border-radius:8px;font-size:.78rem;font-weight:600;color:var(--fg);box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}
+.map-water{position:absolute;bottom:0;left:0;right:0;height:60px;background:rgba(255,255,255,.12);clip-path:ellipse(70% 100% at 50% 100%)}
+.location-info{padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.location-address{display:flex;flex-direction:column;gap:4px}
+.location-name{font-family:var(--font-display);font-size:1.5rem;font-weight:400;color:var(--fg)}
+.location-street{font-size:.88rem;color:var(--fg-muted)}
+.btn-maps{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;padding:11px 22px;border-radius:100px;text-decoration:none;font-size:.85rem;font-weight:500;transition:opacity .2s;white-space:nowrap}
+.btn-maps:hover{opacity:.85}
+
+/* FISHING STEPS */
+.fish-steps{display:flex;flex-direction:column;gap:2px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:44px}
+.fish-step{background:var(--surface);padding:36px 28px;display:grid;grid-template-columns:60px 1fr;gap:24px;align-items:start}
+@media(max-width:480px){.fish-step{grid-template-columns:1fr}}
+.fish-step-num{font-family:var(--font-display);font-size:3.5rem;line-height:1;color:var(--accent);font-weight:300;font-variant-numeric:tabular-nums}
+.fish-step-title{font-family:var(--font-display);font-size:1.6rem;font-weight:400;margin-bottom:10px}
+.fish-step-desc{font-size:.9rem;color:var(--fg-muted);line-height:1.8}
+
+/* CTA BAND */
+.cta-band{background:var(--primary);color:#fff;text-align:center;padding:72px max(32px,env(safe-area-inset-left,0px));margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.cta-title{font-family:var(--font-display);font-size:clamp(1.8rem,5vw,2.8rem);font-weight:300;margin-bottom:14px}
+.cta-sub{font-size:.95rem;color:rgba(255,255,255,.72);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-meta{display:flex;gap:36px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.cta-meta-item{font-size:.88rem;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:8px}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:36px 0;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.footer-logo{font-family:var(--font-display);font-size:1.4rem;font-weight:400;color:var(--primary)}
+.footer-logo span{color:var(--accent)}
+.footer-links{display:flex;gap:22px}
+.footer-links a{font-size:.82rem;color:var(--fg-muted);text-decoration:none;cursor:pointer}
+.footer-links a:hover{color:var(--fg)}
+.footer-copy{font-size:.76rem;color:var(--fg-muted);text-align:center;margin-top:20px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:calc(28px + env(safe-area-inset-bottom,0px));right:calc(20px + env(safe-area-inset-right,0px));z-index:90;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.4);text-decoration:none;transition:transform .2s}
+.wa-float:hover{transform:scale(1.1)}
+
+.page[hidden]{display:none!important}
+
+@media(prefers-reduced-motion:reduce){.service-card img,.gallery-item img,.wa-float{transition:none}}
+
+/* DESKTOP LEFT INDENT */
+@media(min-width:1024px){
+  body{padding-left:max(72px,env(safe-area-inset-left,0px))}
+  .hero,.sub-hero,.cta-band,footer{margin-left:calc(-1 * max(72px,env(safe-area-inset-left,0px)))}
+  .nav-inner{margin-left:calc(-1 * max(72px,env(safe-area-inset-left,0px)));padding-left:max(88px,env(safe-area-inset-left,0px))}
+}
+
+/* HAMBURGER / MOBILE NAV */
+.nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:8px 4px;flex-shrink:0}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--fg);border-radius:2px;transition:transform .25s,opacity .2s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:620px){.nav-hamburger{display:flex}}
+.mobile-nav{display:none;flex-direction:column;gap:2px;padding:10px max(16px,env(safe-area-inset-left,0px)) 14px;background:var(--surface);border-top:1px solid var(--border)}
+.mobile-nav.open{display:flex}
+.mobile-nav a{padding:11px 16px;font-size:.82rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--fg-muted);cursor:pointer;border-radius:8px;transition:background .15s,color .15s}
+.mobile-nav a:hover,.mobile-nav a.active{background:var(--bg);color:var(--primary)}
+
+/* Floorplan */
+.floorplan-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-top:44px;text-align:center}
+.floorplan-wrap img{max-width:100%;height:auto;border-radius:8px}
+.floorplan-label{font-size:.78rem;color:var(--fg-muted);margin-top:12px;letter-spacing:.04em}
+</style>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="nav('home')" tabindex="0" role="button">Mar<span>Amor</span></div>
+    <ul class="nav-links">
+      <li><a id="nl-home" onclick="nav('home')" tabindex="0">Главная</a></li>
+      <li><a id="nl-parties" onclick="nav('parties')" tabindex="0">Вечеринки</a></li>
+    </ul>
+    <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83." class="nav-cta" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Меню" aria-expanded="false" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-menu" role="menu">
+    <a id="ml-home" onclick="nav('home')" tabindex="0">Главная</a>
+    <a id="ml-parties" onclick="nav('parties')" tabindex="0">Вечеринки</a>
+  </div>
+</nav>
+
+<!-- WhatsApp FAB -->
+<a class="wa-float" href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ═══ HOME ═══ -->
+<div id="page-home" class="page">
+
+  <section class="hero">
+    <img src="img_17.jpg" alt="Яхта MarAmor Intermare 37 в бухте" class="hero-img" style="object-position:center 40%">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Аренда яхты · Кальпе · Коста Бланка</div>
+      <h1 class="hero-title">Ваш день<br>в открытом море</h1>
+      <p class="hero-sub">Intermare 37 с капитаном — полный олл-инклюзив: напитки, снеки, снорклинг, SUP, водные лыжи и всё остальное уже включено. Топливо оплачивается отдельно.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83." class="btn-primary" target="_blank" rel="noopener">Забронировать в WhatsApp</a>
+        <button class="btn-ghost" onclick="nav('parties')">Узнать подробнее</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Что мы предлагаем</div>
+    <h2 class="section-title">Выберите своё приключение</h2>
+    <p class="section-lead">Две программы на выбор — одна яхта, один экипаж, одна цена. Всё включено.</p>
+    <div class="services-grid">
+      <div class="service-card" onclick="nav('parties')" role="button" tabindex="0">
+        <img src="img_19.jpg" alt="Стол с едой и видом на скалы">
+        <div class="service-overlay">
+          <div class="sc-label">На борту</div>
+          <div class="sc-title">Вечеринки</div>
+          <div class="sc-desc">День рождения, девичник, корпоратив или просто отдых с друзьями.</div>
+          <div class="sc-link">Подробнее →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-label">О яхте</div>
+    <h2 class="section-title">Intermare 37</h2>
+    <div class="specs-grid">
+      <div class="spec-item"><div class="spec-value">12<span class="spec-unit"> м</span></div><div class="spec-label">Длина</div></div>
+      <div class="spec-item"><div class="spec-value">6</div><div class="spec-label">Рекомендуемых гостей</div></div>
+      <div class="spec-item"><div class="spec-value">11</div><div class="spec-label">Макс. пассажиров</div></div>
+      <div class="spec-item"><div class="spec-value">2</div><div class="spec-label">Каюты</div></div>
+    </div>
+    <div class="two-col" style="margin-top:56px">
+      <div>
+        <div class="section-label">Комфорт и оснащение</div>
+        <h3 style="font-family:var(--font-display);font-size:1.9rem;font-weight:400;margin-bottom:16px;text-wrap:balance">Итальянское качество на борту</h3>
+        <p style="color:var(--fg-muted);line-height:1.8;margin-bottom:22px">Просторная тиковая палуба для загара, закрытый салон с кожаными диванами, полностью оборудованный камбуз и каюта с двуспальной кроватью. Яхта готова для любого мероприятия.</p>
+        <ul class="checklist">
+          <li>Капитан на весь день</li>
+          <li>Алкогольные напитки включены</li>
+          <li>Лёгкие закуски включены</li>
+          <li>Снаряжение для снорклинга</li>
+          <li>SUP и водные лыжи</li>
+          <li>НДС, налоги и уборка</li>
+        </ul>
+      </div>
+      <img src="img_4.jpg" alt="Вид с кабины на порт">
+    </div>
+
+    <div class="floorplan-wrap">
+      <img src="img_12.jpg" alt="План палубы Intermare 37">
+      <div class="floorplan-label">ПЛАН ПАЛУБЫ — INTERMARE 37</div>
+    </div>
+  </section>
+
+  <!-- ROUTE STOPS -->
+  <section class="route-section">
+    <div class="route-deco route-deco-1"></div>
+    <div class="route-deco route-deco-2"></div>
+    <div class="section-label">Маршрут · Остановки</div>
+    <h2 class="section-title">Куда мы идём</h2>
+    <p class="section-lead">Лучшие бухты и скалы Коста-Бланки — за один день на яхте. Капитан знает каждое место.</p>
+
+    <div class="route-timeline">
+      <div class="route-line-wrap"><div class="route-line-track"></div></div>
+
+      <div class="route-stop">
+        <div class="route-dot-col"><div class="route-dot"></div></div>
+        <div class="route-content">
+          <div class="route-photo-wrap"><img class="route-photo" src="dest_ifach.jpg" alt="Пеньон-де-Ифач"></div>
+          <div class="route-text">
+            <div class="route-name">Peñón de Ifach</div>
+            <div class="route-desc">Скала-символ Коста-Бланки, 332 метра над морем. Снорклинг у подножия утёса среди рифов и средиземноморских рыб.</div>
+            <span class="route-tag">🤿 Снорклинг</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-stop">
+        <div class="route-dot-col"><div class="route-dot"></div></div>
+        <div class="route-content">
+          <div class="route-photo-wrap"><img class="route-photo" src="dest_toix.jpg" alt="Морро-де-Тоикс"></div>
+          <div class="route-text">
+            <div class="route-name">Morro de Toix</div>
+            <div class="route-desc">Дикий скалистый мыс с бирюзовой водой и полным отсутствием туристов. Идеальная якорная стоянка в тишине.</div>
+            <span class="route-tag">⚓ Якорная стоянка</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-stop">
+        <div class="route-dot-col"><div class="route-dot"></div></div>
+        <div class="route-content">
+          <div class="route-photo-wrap"><img class="route-photo" src="dest_mascarat.jpg" alt="Кала-дель-Маскарат"></div>
+          <div class="route-text">
+            <div class="route-name">Cala del Mascarat</div>
+            <div class="route-desc">Живописная бухта между известняковыми скалами. Кристально прозрачная вода — здесь видно дно на глубине десяти метров.</div>
+            <span class="route-tag">🏊 Купание</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-stop">
+        <div class="route-dot-col"><div class="route-dot"></div></div>
+        <div class="route-content">
+          <div class="route-photo-wrap"><img class="route-photo" src="dest_portet.jpg" alt="Эль-Портет Морайра"></div>
+          <div class="route-text">
+            <div class="route-name">El Portet · Moraira</div>
+            <div class="route-desc">Тихая бухта с белым песком и изумрудной водой. Любимое место яхтсменов — пришвартоваться, нырнуть и забыть о времени.</div>
+            <span class="route-tag">🏖 Пляж</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-stop">
+        <div class="route-dot-col"><div class="route-dot"></div></div>
+        <div class="route-content">
+          <div class="route-photo-wrap"><img class="route-photo" src="dest_moraig.jpg" alt="Кала-дель-Мораиг"></div>
+          <div class="route-text">
+            <div class="route-name">Cala del Moraig</div>
+            <div class="route-desc">Скрытая бухта с морской пещерой и арками в скале. Захватывающий снорклинг и самое фотогеничное место маршрута.</div>
+            <span class="route-tag">🤿 Пещера</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-stop">
+        <div class="route-dot-col"><div class="route-dot"></div></div>
+        <div class="route-content">
+          <div class="route-photo-wrap"><img class="route-photo" src="dest_altea.jpg" alt="Бухта Альтеа"></div>
+          <div class="route-text">
+            <div class="route-name">Altea Bay</div>
+            <div class="route-desc">Белый городок на холме с куполами мозаики, видный с моря. Завершаем прогулку у рыбацкого порта — с бокалом и закатом.</div>
+            <span class="route-tag">🌅 Закат</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" style="padding-top:0">
+    <div class="section-label">MarAmor · Все цены</div>
+    <h2 class="section-title">Все включено</h2>
+    <p class="section-lead">Одна цена на все виды прогулок — без скрытых доплат. В стоимость входит всё. По желанию вы можете принести свою еду и напитки на борт.</p>
+
+    <div style="margin-top:28px">
+      <div class="all-inc-badge">✓ Включено в каждый тариф</div>
+      <div class="inc-list">
+        <div class="inc-tag">🧑‍✈️ Капитан</div>
+
+        <div class="inc-tag">🍷 Алкогольные напитки</div>
+        <div class="inc-tag">🧀 Лёгкие закуски</div>
+        <div class="inc-tag">🤿 Снорклинг</div>
+        <div class="inc-tag">🏄 SUP и водные лыжи</div>
+        <div class="inc-tag">🎤 Караоке система</div>
+        <div class="inc-tag">🧾 НДС и налоги</div>
+        <div class="inc-tag">🧹 Уборка</div>
+      </div>
+    </div>
+
+    <div class="pricing-cards">
+      <div class="pricing-card featured">
+        <div class="pricing-name">Полдня</div>
+        <div class="pricing-price" style="color:#fff">1 100 €</div>
+        <div class="pricing-per">4–5 часов</div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Полный день</div>
+        <div class="pricing-price">1 800 €</div>
+        <div class="pricing-per">целый день</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" style="padding-top:0">
+    <div class="section-label">Галерея</div>
+    <h2 class="section-title">MarAmor — Intermare 37</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="img_11.jpg" alt="Яхта в порту" style="object-position:center 30%"></div>
+      <div class="gallery-item"><img src="img_15.jpg" alt="Шампанское у пещеры" style="object-position:center top"></div>
+      <div class="gallery-item"><img src="img_16.jpg" alt="Яхта у скал с бирюзовой водой"></div>
+      <div class="gallery-item"><img src="img_14.jpg" alt="Вид с кабины на вечерний порт"></div>
+      <div class="gallery-item"><img src="img_5.jpg" alt="Салон яхты"></div>
+      <div class="gallery-item"><img src="img_18.jpg" alt="Скальная арка над морем"></div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location-section" style="padding-top:0">
+    <div class="section-label">Где нас найти</div>
+    <h2 class="section-title">Club Náutico de Calpe</h2>
+    <div class="location-card">
+      <div class="location-map-bg">
+        <div class="map-graphic">
+          <div class="map-label">Club Náutico de Calpe</div>
+          <div class="map-pin">
+            <div class="map-pin-dot"></div>
+            <div class="map-pin-line"></div>
+            <div class="map-pin-shadow"></div>
+          </div>
+        </div>
+        <div class="map-water"></div>
+      </div>
+      <div class="location-info">
+        <div class="location-address">
+          <div class="location-name">Club Náutico de Calpe</div>
+          <div class="location-street">Puerto Deportivo s/n, 03710 Calpe, Alicante, España</div>
+        </div>
+        <a href="https://www.google.com/maps/search/Club+Nautico+de+Calpe" class="btn-maps" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Открыть на карте
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2 class="cta-title">Готовы выйти в море?</h2>
+    <p class="cta-sub">Напишите нам в WhatsApp — ответим в течение нескольких минут и подберём удобное время.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83." class="btn-wa" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Написать в WhatsApp
+      </a>
+    </div>
+    <div class="cta-meta">
+      <div class="cta-meta-item">📍 Club Náutico de Calpe, Alicante</div>
+      <div class="cta-meta-item">📞 +34 XXX XXX XXX</div>
+    </div>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ═══ PARTIES ═══ -->
+<div id="page-parties" class="page" hidden>
+
+  <section class="sub-hero">
+    <img src="img_15.jpg" alt="Шампанское у морских пещер" class="hero-img" style="object-position:center 60%">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">На борту MarAmor · Intermare 37</div>
+      <h1 class="hero-title">Вечеринка<br>на яхте</h1>
+      <p class="hero-sub">День рождения, девичник, корпоратив или просто незабываемый день с друзьями.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%B8%D0%BD%D0%BA%D1%83%20%D0%BD%D0%B0%20%D1%8F%D1%85%D1%82%D0%B5." class="btn-primary" target="_blank" rel="noopener">Забронировать</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Всё включено</div>
+    <h2 class="section-title">Настоящий олл-инклюзив</h2>
+    <p class="section-lead">Мы выходим из Club Náutico de Calpe и берём курс на живописные бухты Коста Бланка. Купание, загар, закуски и напитки — всё уже на борту.</p>
+    <div class="includes-grid">
+      <div class="include-item"><div class="include-icon">🧑‍✈️</div><div class="include-title">Капитан</div><div class="include-desc">Профессиональный русскоговорящий капитан на весь день.</div></div>
+      <div class="include-item"><div class="include-icon">🍷</div><div class="include-title">Напитки</div><div class="include-desc">Алкогольные и безалкогольные напитки на весь круиз — уже на борту.</div></div>
+      <div class="include-item"><div class="include-icon">🧀</div><div class="include-title">Закуски</div><div class="include-desc">Лёгкие снеки и закуски включены в каждый тариф.</div></div>
+      <div class="include-item"><div class="include-icon">🤿</div><div class="include-title">Снорклинг</div><div class="include-desc">Маски и трубки на борту — прозрачное Средиземное море ждёт вас.</div></div>
+      <div class="include-item"><div class="include-icon">🏄</div><div class="include-title">SUP и водные лыжи</div><div class="include-desc">SUP и водные лыжи включены — исследуйте бухты самостоятельно.</div></div>
+      <div class="include-item"><div class="include-icon">🧾</div><div class="include-title">НДС и налоги</div><div class="include-desc">НДС, налоги и уборка включены. Топливо оплачивается отдельно.</div></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-label">Поводы</div>
+    <h2 class="section-title">Для любого праздника</h2>
+    <div class="occasions-grid">
+      <div class="occasion-item"><div class="occasion-icon">🎂</div><div class="occasion-title">День рождения</div><div class="occasion-desc">Праздник прямо на волнах — подберём маршрут и сделаем день по-настоящему особенным.</div></div>
+      <div class="occasion-item"><div class="occasion-icon">💍</div><div class="occasion-title">Девичник / Мальчишник</div><div class="occasion-desc">Незабываемый день накануне свадьбы — море, солнце и лучшие фото в жизни.</div></div>
+      <div class="occasion-item"><div class="occasion-icon">🏢</div><div class="occasion-title">Корпоратив</div><div class="occasion-desc">Выездное мероприятие, которое запомнит вся команда. До 11 человек на борту.</div></div>
+      <div class="occasion-item"><div class="occasion-icon">🌅</div><div class="occasion-title">Прогулка на закате</div><div class="occasion-desc">Вечерний круиз вдоль скал — золотой час и Средиземное море.</div></div>
+    </div>
+  </section>
+
+  <!-- KARAOKE -->
+  <section class="section" style="padding-top:0">
+    <div class="karaoke-block">
+      <div class="karaoke-inner">
+        <div class="karaoke-text">
+          <div class="section-label" style="color:var(--accent)">На борту · Эксклюзивно</div>
+          <h2 class="section-title" style="color:#fff">Караоке на яхте</h2>
+          <p style="font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.82);max-width:520px;margin-bottom:28px">Когда накупались — начинается настоящая вечеринка. Это не бар с очередями к микрофону и незнакомыми соседями. Только ваша компания, любимые хиты, профессиональное оборудование и мощный звук.</p>
+          <p style="font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.82);max-width:520px;margin-bottom:32px">Поддержка бек-вокалистки поможет раскрыть голос и спеть дуэтом с экспертом. Ваша яхта — ваша сцена: закат, огни и музыка до самого финального аккорда.</p>
+          <div class="karaoke-features">
+            <div class="karaoke-feat"><span>🎤</span> Профессиональное оборудование</div>
+            <div class="karaoke-feat"><span>🎵</span> Мощный звук на открытой палубе</div>
+            <div class="karaoke-feat"><span>🎶</span> Поддержка бек-вокалистки</div>
+            <div class="karaoke-feat"><span>🌅</span> Пение на закате в открытом море</div>
+          </div>
+        </div>
+        <div class="karaoke-photo-wrap">
+          <img src="karaoke_photo.jpg" alt="Салон яхты с микрофонами и украшениями">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-label">Фотографии</div>
+    <h2 class="section-title">Как это выглядит</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="img_19.jpg" alt="Еда и вино у скал" style="object-position:center top"></div>
+      <div class="gallery-item"><img src="img_15.jpg" alt="Шампанское у пещеры" style="object-position:center 60%"></div>
+      <div class="gallery-item"><img src="img_14.jpg" alt="Вечерний порт с кабины"></div>
+      <div class="gallery-item"><img src="img_4.jpg" alt="Вид на порт с борта"></div>
+      <div class="gallery-item"><img src="img_5.jpg" alt="Салон яхты"></div>
+      <div class="gallery-item"><img src="img_2.jpg" alt="Кормовая палуба"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-label">MarAmor · Цены</div>
+    <h2 class="section-title">Все включено</h2>
+    <div class="pricing-cards">
+      <div class="pricing-card featured"><div class="pricing-name">Полдня</div><div class="pricing-price" style="color:#fff">1 100 €</div><div class="pricing-per">4–5 часов</div></div>
+      <div class="pricing-card"><div class="pricing-name">Полный день</div><div class="pricing-price">1 800 €</div><div class="pricing-per">целый день</div></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2 class="cta-title">Забронировать вечеринку</h2>
+    <p class="cta-sub">Расскажите нам о своём мероприятии — подберём маршрут и дату под вас.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%B8%D0%BD%D0%BA%D1%83%20%D0%BD%D0%B0%20%D1%8F%D1%85%D1%82%D0%B5." class="btn-wa" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Написать в WhatsApp
+      </a>
+    </div>
+  </div>
+
+</div><!-- /parties -->
+
+<!-- ═══ FISHING ═══ -->
+<div id="page-fishing" class="page" hidden>
+
+  <section class="sub-hero">
+    <img src="img_13.jpg" alt="Яхта у скал в открытом море" class="hero-img" style="object-position:center 70%">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">На борту MarAmor · Intermare 37</div>
+      <h1 class="hero-title">Морская<br>рыбалка</h1>
+      <p class="hero-sub">Троллинг, донная рыбалка и снорклинг в Средиземном море — с опытным капитаном и всем снаряжением.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83%20%D0%B4%D0%BB%D1%8F%20%D1%80%D1%8B%D0%B1%D0%B0%D0%BB%D0%BA%D0%B8." class="btn-primary" target="_blank" rel="noopener">Забронировать</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Виды рыбалки</div>
+    <h2 class="section-title">Три способа поймать рыбу</h2>
+    <div class="fish-steps">
+      <div class="fish-step">
+        <div class="fish-step-num">01</div>
+        <div>
+          <div class="fish-step-title">Троллинг</div>
+          <div class="fish-step-desc">Яхта идёт со скоростью 3–8 узлов, за кормой буксируют несколько снастей. Хорош для охоты за пелагической рыбой — луфарем, тунцом, скумбрией. Клёв непредсказуем, но когда тянет — незабываемо.</div>
+        </div>
+      </div>
+      <div class="fish-step">
+        <div class="fish-step-num">02</div>
+        <div>
+          <div class="fish-step-title">Донная рыбалка</div>
+          <div class="fish-step-desc">Яхта становится на якорь на глубине 20–100 м. Снасти опускают ко дну, где держится морской окунь, дорада и морской лещ. Лучший клёв на рассвете и в сумерках.</div>
+        </div>
+      </div>
+      <div class="fish-step">
+        <div class="fish-step-num">03</div>
+        <div>
+          <div class="fish-step-title">Снорклинг, SUP и водные лыжи</div>
+          <div class="fish-step-desc">После рыбалки — остановка в укромной бухте. Маски, трубки, SUP и водные лыжи включены. Прозрачная вода, подводный мир Средиземного моря и никакой спешки.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="two-col">
+      <img src="img_11.jpg" alt="Яхта Intermare 37 в порту" style="object-position:center 30%">
+      <div>
+        <div class="section-label">Что входит</div>
+        <h2 class="section-title">Всё необходимое на борту</h2>
+        <p style="color:var(--fg-muted);line-height:1.8;margin-bottom:22px">Снасти, наживка, снаряжение — на борту. Вам остаётся только наслаждаться морем.</p>
+        <ul class="checklist">
+          <li>Удочки, катушки и снасти</li>
+          <li>Наживка и приманки</li>
+          <li>Снаряжение для снорклинга</li>
+          <li>SUP и водные лыжи</li>
+          <li>Опытный капитан</li>
+          <li>Алкогольные напитки</li>
+          <li>Лёгкие закуски</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-label">Фотографии</div>
+    <h2 class="section-title">Море и маршруты</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="img_16.jpg" alt="Яхта у золотых скал"></div>
+      <div class="gallery-item"><img src="img_18.jpg" alt="Скальная арка над морем"></div>
+      <div class="gallery-item"><img src="img_17.jpg" alt="Яхта со стороны воды" style="object-position:center 40%"></div>
+      <div class="gallery-item"><img src="img_10.jpg" alt="Корма яхты в порту"></div>
+      <div class="gallery-item"><img src="img_1.jpg" alt="Борт яхты в порту"></div>
+      <div class="gallery-item"><img src="img_3.jpg" alt="Кабина с управлением"></div>
+    </div>
+  </section>
+
+  <!-- COOK YOUR CATCH -->
+  <section class="section" style="padding-top:0">
+    <div class="cook-block">
+      <div class="cook-inner">
+        <div class="cook-emoji" aria-hidden="true">🐟🔥</div>
+        <div class="section-label" style="color:var(--accent)">Финал дня · По желанию</div>
+        <h2 class="section-title" style="color:var(--fg);margin-top:8px">Поймал — приготовил</h2>
+        <p style="font-size:1.05rem;line-height:1.8;color:var(--fg-muted);max-width:560px;margin:0 auto 24px">Лучший финал рыбалки — съесть свой улов прямо на борту. Если пожелаете, капитан поможет почистить и приготовить рыбу тут же на яхте: жареная дорада или луфарь, пойманный вами час назад, пахнет морем и вкусом победы.</p>
+        <div class="cook-tags">
+          <div class="cook-tag">🎣 Свежий улов</div>
+          <div class="cook-tag">🍳 Готовим на борту</div>
+          <div class="cook-tag">🧂 По желанию</div>
+          <div class="cook-tag">⚓ Прямо в бухте</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-label">MarAmor · Цены</div>
+    <h2 class="section-title">Все включено</h2>
+    <p class="section-lead">Одна цена на весь день — рыбалка, снорклинг, SUP, водные лыжи и всё остальное уже включено. Топливо оплачивается отдельно.</p>
+    <div class="pricing-cards">
+      <div class="pricing-card featured"><div class="pricing-name">Полдня</div><div class="pricing-price" style="color:#fff">1 100 €</div><div class="pricing-per">4–5 часов</div></div>
+      <div class="pricing-card"><div class="pricing-name">Полный день</div><div class="pricing-price">1 800 €</div><div class="pricing-per">целый день</div></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2 class="cta-title">Идём на рыбалку?</h2>
+    <p class="cta-sub">Выберите дату — напишите нам и мы подберём лучшее время клёва.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83%20%D0%B4%D0%BB%D1%8F%20%D1%80%D1%8B%D0%B1%D0%B0%D0%BB%D0%BA%D0%B8." class="btn-wa" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Написать в WhatsApp
+      </a>
+    </div>
+  </div>
+
+</div><!-- /fishing -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Mar<span>Amor</span></div>
+    <div class="footer-links">
+      <a onclick="nav('home')">Главная</a>
+      <a onclick="nav('parties')">Вечеринки</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2024 MarAmor · Intermare 37 · Club Náutico de Calpe, Costa Blanca, España</div>
+</footer>
+
+<script>
+var PAGES=['home','parties','fishing'];
+function nav(page){
+  if(!PAGES.includes(page))page='home';
+  PAGES.forEach(function(p){
+    var el=document.getElementById('page-'+p);if(el)el.hidden=(p!==page);
+    var nl=document.getElementById('nl-'+p);if(nl)nl.classList.toggle('active',p===page);
+    var ml=document.getElementById('ml-'+p);if(ml)ml.classList.toggle('active',p===page);
+  });
+  window.scrollTo({top:0,behavior:'instant'});
+  history.pushState(null,'','#'+page);
+  closeMobileMenu();
+}
+function toggleMenu(){
+  var btn=document.getElementById('nav-hamburger');
+  var menu=document.getElementById('mobile-menu');
+  var open=menu.classList.toggle('open');
+  btn.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',open?'true':'false');
+}
+function closeMobileMenu(){
+  var btn=document.getElementById('nav-hamburger');
+  var menu=document.getElementById('mobile-menu');
+  if(btn){btn.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  if(menu)menu.classList.remove('open');
+}
+function initFromHash(){
+  var hash=location.hash.replace('#','')||'home';
+  nav(PAGES.includes(hash)?hash:'home');
+}
+window.addEventListener('popstate',initFromHash);
+document.querySelectorAll('[tabindex="0"][onclick],[tabindex="0"][role="button"]').forEach(function(el){
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}});
+});
+initFromHash();
+</script>
