@@ -1,11 +1,12 @@
-<title>MarAmor — Аренда яхты Intermare 37</title>
+<title>MarAmor — Yacht Charter Calpe · Costa Blanca</title>
+<meta name="description" content="Аренда яхты Intermare 37 (12 м) с капитаном в Кальпе, Коста Бланка. Всё включено: напитки, снорклинг, SUP, водные лыжи. Полдня от 1 100 €.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-/* Layout: full-bleed heroes, card grids, sticky nav, location block */
 :root {
   --bg: #F7F5F0;
   --surface: #FFFFFF;
@@ -31,8 +32,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:var(--font-body);background:var(--bg);color:var(--fg);
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-left:max(24px,env(safe-area-inset-left,0px));
+  padding-right:max(24px,env(safe-area-inset-right,0px));
   padding-block:0;line-height:1.6;overflow-x:hidden;
 }
 body::before{
@@ -43,15 +44,16 @@ body::before{
 /* NAV */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:var(--surface);border-bottom:1px solid var(--border)}
 .nav-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding-top:16px;padding-bottom:16px;
   padding-left:max(24px,env(safe-area-inset-left,0px));
   padding-right:max(24px,env(safe-area-inset-right,0px));
-  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
-  margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  margin-left:calc(-1 * max(24px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1 * max(24px,env(safe-area-inset-right,0px)));
 }
-.nav-logo{font-family:var(--font-display);font-size:1.6rem;font-weight:400;letter-spacing:.04em;color:var(--primary);cursor:pointer;white-space:nowrap}
-.nav-logo span{color:var(--accent)}
+.nav-logo{cursor:pointer;white-space:nowrap;display:flex;align-items:center}
+.nav-logo-img{height:48px;width:auto;display:block}
+@media(max-width:620px){.nav-logo-img{height:36px}}
 .nav-links{display:flex;gap:28px;list-style:none}
 .nav-links a{font-size:.78rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:var(--fg-muted);transition:color .2s;cursor:pointer}
 .nav-links a:hover,.nav-links a.active{color:var(--primary)}
@@ -59,9 +61,15 @@ body::before{
 .nav-cta:hover{opacity:.85}
 @media(max-width:620px){.nav-links{display:none}.nav-logo{font-size:1.3rem}}
 
+/* LANG SWITCHER */
+.lang-switcher{display:flex;gap:1px;align-items:center;flex-shrink:0}
+.lang-btn{background:none;border:none;padding:5px 8px;border-radius:6px;font-size:.72rem;font-weight:600;letter-spacing:.05em;color:var(--fg-muted);cursor:pointer;font-family:var(--font-body);transition:all .15s;line-height:1}
+.lang-btn.active{color:var(--primary);background:var(--bg)}
+.lang-btn:hover:not(.active){color:var(--fg)}
+
 /* HERO */
-.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
-.sub-hero{position:relative;height:62vh;display:flex;align-items:flex-end;overflow:hidden;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;margin-left:calc(-1 * max(24px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(24px,env(safe-area-inset-right,0px)))}
+.sub-hero{position:relative;height:62vh;display:flex;align-items:flex-end;overflow:hidden;margin-left:calc(-1 * max(24px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(24px,env(safe-area-inset-right,0px)))}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,24,50,.82) 0%,rgba(10,24,50,.2) 55%,transparent 100%)}
 .hero-content{position:relative;z-index:2;padding:72px max(32px,env(safe-area-inset-left,0px));color:#fff;max-width:700px}
@@ -119,7 +127,6 @@ body::before{
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:44px}
 @media(max-width:560px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
 .gallery-item{aspect-ratio:1;overflow:hidden;border-radius:8px}
-.gallery-item.tall{aspect-ratio:2/3}
 .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
 .gallery-item:hover img{transform:scale(1.06)}
 
@@ -247,7 +254,7 @@ body::before{
 .fish-step-desc{font-size:.9rem;color:var(--fg-muted);line-height:1.8}
 
 /* CTA BAND */
-.cta-band{background:var(--primary);color:#fff;text-align:center;padding:72px max(32px,env(safe-area-inset-left,0px));margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.cta-band{background:var(--primary);color:#fff;text-align:center;padding:72px max(32px,env(safe-area-inset-left,0px));margin-left:calc(-1 * max(24px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(24px,env(safe-area-inset-right,0px)))}
 .cta-title{font-family:var(--font-display);font-size:clamp(1.8rem,5vw,2.8rem);font-weight:300;margin-bottom:14px}
 .cta-sub{font-size:.95rem;color:rgba(255,255,255,.72);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
 .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -255,7 +262,7 @@ body::before{
 .cta-meta-item{font-size:.88rem;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:8px}
 
 /* FOOTER */
-footer{background:var(--surface);border-top:1px solid var(--border);padding:36px 0;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+footer{background:var(--surface);border-top:1px solid var(--border);padding:36px 0;margin-left:calc(-1 * max(24px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(24px,env(safe-area-inset-right,0px)))}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 .footer-logo{font-family:var(--font-display);font-size:1.4rem;font-weight:400;color:var(--primary)}
 .footer-logo span{color:var(--accent)}
@@ -272,10 +279,21 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
 
 @media(prefers-reduced-motion:reduce){.service-card img,.gallery-item img,.wa-float{transition:none}}
 
+/* MOBILE OVERRIDES */
+@media(max-width:620px){
+  .hero-content{text-align:center;padding:48px 28px}
+  .hero-actions{justify-content:center}
+  .hero-sub{font-size:1.05rem;max-width:100%}
+  .hero-title{font-size:clamp(2.6rem,11vw,3.6rem)}
+  .section-lead{font-size:1rem}
+  .section-title{font-size:clamp(1.8rem,8vw,2.8rem)}
+  .mobile-nav{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+}
+
 /* DESKTOP LEFT INDENT */
 @media(min-width:1024px){
   body{padding-left:max(72px,env(safe-area-inset-left,0px))}
-  .hero,.sub-hero,.cta-band,footer{margin-left:calc(-1 * max(72px,env(safe-area-inset-left,0px)))}
+  .hero,.sub-hero,.cta-band,footer{margin-left:calc(-1 * max(72px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(24px,env(safe-area-inset-right,0px)))}
   .nav-inner{margin-left:calc(-1 * max(72px,env(safe-area-inset-left,0px)));padding-left:max(88px,env(safe-area-inset-left,0px))}
 }
 
@@ -300,24 +318,31 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <div class="nav-logo" onclick="nav('home')" tabindex="0" role="button">Mar<span>Amor</span></div>
+    <div class="nav-logo" onclick="nav('home')" tabindex="0" role="button">
+      <img src="logo.png" alt="Dreamboat" class="nav-logo-img">
+    </div>
     <ul class="nav-links">
-      <li><a id="nl-home" onclick="nav('home')" tabindex="0">Главная</a></li>
-      <li><a id="nl-parties" onclick="nav('parties')" tabindex="0">Вечеринки</a></li>
+      <li><a id="nl-home" onclick="nav('home')" tabindex="0" data-i18n="nav.home">Главная</a></li>
+      <li><a id="nl-parties" onclick="nav('parties')" tabindex="0" data-i18n="nav.parties">Вечеринки</a></li>
     </ul>
-    <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83." class="nav-cta" target="_blank" rel="noopener">WhatsApp</a>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+    </div>
+    <a href="https://wa.me/34XXXXXXXXX" class="nav-cta wa-link" target="_blank" rel="noopener">WhatsApp</a>
     <button class="nav-hamburger" id="nav-hamburger" aria-label="Меню" aria-expanded="false" onclick="toggleMenu()">
       <span></span><span></span><span></span>
     </button>
   </div>
   <div class="mobile-nav" id="mobile-menu" role="menu">
-    <a id="ml-home" onclick="nav('home')" tabindex="0">Главная</a>
-    <a id="ml-parties" onclick="nav('parties')" tabindex="0">Вечеринки</a>
+    <a id="ml-home" onclick="nav('home')" tabindex="0" data-i18n="nav.home">Главная</a>
+    <a id="ml-parties" onclick="nav('parties')" tabindex="0" data-i18n="nav.parties">Вечеринки</a>
   </div>
 </nav>
 
 <!-- WhatsApp FAB -->
-<a class="wa-float" href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83." target="_blank" rel="noopener" aria-label="WhatsApp">
+<a class="wa-float wa-link" href="https://wa.me/34XXXXXXXXX" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
@@ -328,54 +353,54 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
     <img src="img_17.jpg" alt="Яхта MarAmor Intermare 37 в бухте" class="hero-img" style="object-position:center 40%">
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-eyebrow">Аренда яхты · Кальпе · Коста Бланка</div>
-      <h1 class="hero-title">Ваш день<br>в открытом море</h1>
-      <p class="hero-sub">Intermare 37 с капитаном — полный олл-инклюзив: напитки, снеки, снорклинг, SUP, водные лыжи и всё остальное уже включено. Топливо оплачивается отдельно.</p>
+      <div class="hero-eyebrow" data-i18n="home.hero.eyebrow">Аренда яхты · Кальпе · Коста Бланка</div>
+      <h1 class="hero-title" data-i18n-html="home.hero.title">Ваш день<br>в открытом море</h1>
+      <p class="hero-sub" data-i18n="home.hero.sub">Intermare 37 с капитаном — полный олл-инклюзив: напитки, снеки, снорклинг, SUP, водные лыжи и всё остальное уже включено. Топливо оплачивается отдельно.</p>
       <div class="hero-actions">
-        <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83." class="btn-primary" target="_blank" rel="noopener">Забронировать в WhatsApp</a>
-        <button class="btn-ghost" onclick="nav('parties')">Узнать подробнее</button>
+        <a href="https://wa.me/34XXXXXXXXX" class="btn-primary wa-link" target="_blank" rel="noopener" data-i18n="home.hero.btn.book">Забронировать в WhatsApp</a>
+        <button class="btn-ghost" onclick="nav('parties')" data-i18n="home.hero.btn.more">Узнать подробнее</button>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="section-label">Что мы предлагаем</div>
-    <h2 class="section-title">Выберите своё приключение</h2>
-    <p class="section-lead">Две программы на выбор — одна яхта, один экипаж, одна цена. Всё включено.</p>
+    <div class="section-label" data-i18n="home.services.label">Что мы предлагаем</div>
+    <h2 class="section-title" data-i18n="home.services.title">Выберите своё приключение</h2>
+    <p class="section-lead" data-i18n="home.services.lead">Две программы на выбор — одна яхта, один экипаж, одна цена. Всё включено.</p>
     <div class="services-grid">
       <div class="service-card" onclick="nav('parties')" role="button" tabindex="0">
         <img src="img_19.jpg" alt="Стол с едой и видом на скалы">
         <div class="service-overlay">
-          <div class="sc-label">На борту</div>
-          <div class="sc-title">Вечеринки</div>
-          <div class="sc-desc">День рождения, девичник, корпоратив или просто отдых с друзьями.</div>
-          <div class="sc-link">Подробнее →</div>
+          <div class="sc-label" data-i18n="home.sc.label">На борту</div>
+          <div class="sc-title" data-i18n="home.sc.title">Вечеринки</div>
+          <div class="sc-desc" data-i18n="home.sc.desc">День рождения, девичник, корпоратив или просто отдых с друзьями.</div>
+          <div class="sc-link" data-i18n="home.sc.link">Подробнее →</div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="section-label">О яхте</div>
+    <div class="section-label" data-i18n="home.yacht.label">О яхте</div>
     <h2 class="section-title">Intermare 37</h2>
     <div class="specs-grid">
-      <div class="spec-item"><div class="spec-value">12<span class="spec-unit"> м</span></div><div class="spec-label">Длина</div></div>
-      <div class="spec-item"><div class="spec-value">6</div><div class="spec-label">Рекомендуемых гостей</div></div>
-      <div class="spec-item"><div class="spec-value">11</div><div class="spec-label">Макс. пассажиров</div></div>
-      <div class="spec-item"><div class="spec-value">2</div><div class="spec-label">Каюты</div></div>
+      <div class="spec-item"><div class="spec-value">12<span class="spec-unit"> м</span></div><div class="spec-label" data-i18n="home.yacht.spec.length">Длина</div></div>
+      <div class="spec-item"><div class="spec-value">6</div><div class="spec-label" data-i18n="home.yacht.spec.guests">Рекомендуемых гостей</div></div>
+      <div class="spec-item"><div class="spec-value">11</div><div class="spec-label" data-i18n="home.yacht.spec.max">Макс. пассажиров</div></div>
+      <div class="spec-item"><div class="spec-value">2</div><div class="spec-label" data-i18n="home.yacht.spec.cabins">Каюты</div></div>
     </div>
     <div class="two-col" style="margin-top:56px">
       <div>
-        <div class="section-label">Комфорт и оснащение</div>
-        <h3 style="font-family:var(--font-display);font-size:1.9rem;font-weight:400;margin-bottom:16px;text-wrap:balance">Итальянское качество на борту</h3>
-        <p style="color:var(--fg-muted);line-height:1.8;margin-bottom:22px">Просторная тиковая палуба для загара, закрытый салон с кожаными диванами, полностью оборудованный камбуз и каюта с двуспальной кроватью. Яхта готова для любого мероприятия.</p>
+        <div class="section-label" data-i18n="home.yacht.comfort.label">Комфорт и оснащение</div>
+        <h3 style="font-family:var(--font-display);font-size:1.9rem;font-weight:400;margin-bottom:16px;text-wrap:balance" data-i18n="home.yacht.comfort.h3">Итальянское качество на борту</h3>
+        <p style="color:var(--fg-muted);line-height:1.8;margin-bottom:22px" data-i18n="home.yacht.comfort.p">Просторная тиковая палуба для загара, закрытый салон с кожаными диванами, полностью оборудованный камбуз и каюта с двуспальной кроватью. Яхта готова для любого мероприятия.</p>
         <ul class="checklist">
-          <li>Капитан на весь день</li>
-          <li>Алкогольные напитки включены</li>
-          <li>Лёгкие закуски включены</li>
-          <li>Снаряжение для снорклинга</li>
-          <li>SUP и водные лыжи</li>
-          <li>НДС, налоги и уборка</li>
+          <li data-i18n="home.check.1">Капитан на весь день</li>
+          <li data-i18n="home.check.2">Алкогольные напитки включены</li>
+          <li data-i18n="home.check.3">Лёгкие закуски включены</li>
+          <li data-i18n="home.check.4">Снаряжение для снорклинга</li>
+          <li data-i18n="home.check.5">SUP и водные лыжи</li>
+          <li data-i18n="home.check.6">НДС, налоги и уборка</li>
         </ul>
       </div>
       <img src="img_4.jpg" alt="Вид с кабины на порт">
@@ -383,7 +408,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
 
     <div class="floorplan-wrap">
       <img src="img_12.jpg" alt="План палубы Intermare 37">
-      <div class="floorplan-label">ПЛАН ПАЛУБЫ — INTERMARE 37</div>
+      <div class="floorplan-label" data-i18n="home.yacht.floorplan">ПЛАН ПАЛУБЫ — INTERMARE 37</div>
     </div>
   </section>
 
@@ -391,9 +416,9 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
   <section class="route-section">
     <div class="route-deco route-deco-1"></div>
     <div class="route-deco route-deco-2"></div>
-    <div class="section-label">Маршрут · Остановки</div>
-    <h2 class="section-title">Куда мы идём</h2>
-    <p class="section-lead">Лучшие бухты и скалы Коста-Бланки — за один день на яхте. Капитан знает каждое место.</p>
+    <div class="section-label" data-i18n="home.route.label">Маршрут · Остановки</div>
+    <h2 class="section-title" data-i18n="home.route.title">Куда мы идём</h2>
+    <p class="section-lead" data-i18n="home.route.lead">Лучшие бухты и скалы Коста-Бланки — за один день на яхте. Капитан знает каждое место.</p>
 
     <div class="route-timeline">
       <div class="route-line-wrap"><div class="route-line-track"></div></div>
@@ -404,8 +429,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
           <div class="route-photo-wrap"><img class="route-photo" src="dest_ifach.jpg" alt="Пеньон-де-Ифач"></div>
           <div class="route-text">
             <div class="route-name">Peñón de Ifach</div>
-            <div class="route-desc">Скала-символ Коста-Бланки, 332 метра над морем. Снорклинг у подножия утёса среди рифов и средиземноморских рыб.</div>
-            <span class="route-tag">🤿 Снорклинг</span>
+            <div class="route-desc" data-i18n="route.ifach.desc">Скала-символ Коста-Бланки, 332 метра над морем. Снорклинг у подножия утёса среди рифов и средиземноморских рыб.</div>
+            <span class="route-tag" data-i18n="route.ifach.tag">🤿 Снорклинг</span>
           </div>
         </div>
       </div>
@@ -416,8 +441,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
           <div class="route-photo-wrap"><img class="route-photo" src="dest_toix.jpg" alt="Морро-де-Тоикс"></div>
           <div class="route-text">
             <div class="route-name">Morro de Toix</div>
-            <div class="route-desc">Дикий скалистый мыс с бирюзовой водой и полным отсутствием туристов. Идеальная якорная стоянка в тишине.</div>
-            <span class="route-tag">⚓ Якорная стоянка</span>
+            <div class="route-desc" data-i18n="route.toix.desc">Дикий скалистый мыс с бирюзовой водой и полным отсутствием туристов. Идеальная якорная стоянка в тишине.</div>
+            <span class="route-tag" data-i18n="route.toix.tag">⚓ Якорная стоянка</span>
           </div>
         </div>
       </div>
@@ -428,8 +453,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
           <div class="route-photo-wrap"><img class="route-photo" src="dest_mascarat.jpg" alt="Кала-дель-Маскарат"></div>
           <div class="route-text">
             <div class="route-name">Cala del Mascarat</div>
-            <div class="route-desc">Живописная бухта между известняковыми скалами. Кристально прозрачная вода — здесь видно дно на глубине десяти метров.</div>
-            <span class="route-tag">🏊 Купание</span>
+            <div class="route-desc" data-i18n="route.mascarat.desc">Живописная бухта между известняковыми скалами. Кристально прозрачная вода — здесь видно дно на глубине десяти метров.</div>
+            <span class="route-tag" data-i18n="route.mascarat.tag">🏊 Купание</span>
           </div>
         </div>
       </div>
@@ -440,8 +465,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
           <div class="route-photo-wrap"><img class="route-photo" src="dest_portet.jpg" alt="Эль-Портет Морайра"></div>
           <div class="route-text">
             <div class="route-name">El Portet · Moraira</div>
-            <div class="route-desc">Тихая бухта с белым песком и изумрудной водой. Любимое место яхтсменов — пришвартоваться, нырнуть и забыть о времени.</div>
-            <span class="route-tag">🏖 Пляж</span>
+            <div class="route-desc" data-i18n="route.portet.desc">Тихая бухта с белым песком и изумрядной водой. Любимое место яхтсменов — пришвартоваться, нырнуть и забыть о времени.</div>
+            <span class="route-tag" data-i18n="route.portet.tag">🏖 Пляж</span>
           </div>
         </div>
       </div>
@@ -452,8 +477,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
           <div class="route-photo-wrap"><img class="route-photo" src="dest_moraig.jpg" alt="Кала-дель-Мораиг"></div>
           <div class="route-text">
             <div class="route-name">Cala del Moraig</div>
-            <div class="route-desc">Скрытая бухта с морской пещерой и арками в скале. Захватывающий снорклинг и самое фотогеничное место маршрута.</div>
-            <span class="route-tag">🤿 Пещера</span>
+            <div class="route-desc" data-i18n="route.moraig.desc">Скрытая бухта с морской пещерой и арками в скале. Захватывающий снорклинг и самое фотогеничное место маршрута.</div>
+            <span class="route-tag" data-i18n="route.moraig.tag">🤿 Пещера</span>
           </div>
         </div>
       </div>
@@ -464,8 +489,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
           <div class="route-photo-wrap"><img class="route-photo" src="dest_altea.jpg" alt="Бухта Альтеа"></div>
           <div class="route-text">
             <div class="route-name">Altea Bay</div>
-            <div class="route-desc">Белый городок на холме с куполами мозаики, видный с моря. Завершаем прогулку у рыбацкого порта — с бокалом и закатом.</div>
-            <span class="route-tag">🌅 Закат</span>
+            <div class="route-desc" data-i18n="route.altea.desc">Белый городок на холме с куполами мозаики, видный с моря. Завершаем прогулку у рыбацкого порта — с бокалом и закатом.</div>
+            <span class="route-tag" data-i18n="route.altea.tag">🌅 Закат</span>
           </div>
         </div>
       </div>
@@ -475,42 +500,41 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
 
   <!-- PRICING -->
   <section class="section" style="padding-top:0">
-    <div class="section-label">MarAmor · Все цены</div>
-    <h2 class="section-title">Все включено</h2>
-    <p class="section-lead">Одна цена на все виды прогулок — без скрытых доплат. В стоимость входит всё. По желанию вы можете принести свою еду и напитки на борт.</p>
+    <div class="section-label" data-i18n="home.pricing.label">MarAmor · Все цены</div>
+    <h2 class="section-title" data-i18n="pricing.title">Все включено</h2>
+    <p class="section-lead" data-i18n="home.pricing.lead">Одна цена на все виды прогулок — без скрытых доплат. В стоимость входит всё. По желанию вы можете принести свою еду и напитки на борт.</p>
 
     <div style="margin-top:28px">
-      <div class="all-inc-badge">✓ Включено в каждый тариф</div>
+      <div class="all-inc-badge" data-i18n="pricing.badge">✓ Включено в каждый тариф</div>
       <div class="inc-list">
-        <div class="inc-tag">🧑‍✈️ Капитан</div>
-
-        <div class="inc-tag">🍷 Алкогольные напитки</div>
-        <div class="inc-tag">🧀 Лёгкие закуски</div>
-        <div class="inc-tag">🤿 Снорклинг</div>
-        <div class="inc-tag">🏄 SUP и водные лыжи</div>
-        <div class="inc-tag">🎤 Караоке система</div>
-        <div class="inc-tag">🧾 НДС и налоги</div>
-        <div class="inc-tag">🧹 Уборка</div>
+        <div class="inc-tag" data-i18n="inc.captain">🧑‍✈️ Капитан</div>
+        <div class="inc-tag" data-i18n="inc.drinks">🍷 Алкогольные напитки</div>
+        <div class="inc-tag" data-i18n="inc.snacks">🧀 Лёгкие закуски</div>
+        <div class="inc-tag" data-i18n="inc.snorkel">🤿 Снорклинг</div>
+        <div class="inc-tag" data-i18n="inc.sup">🏄 SUP и водные лыжи</div>
+        <div class="inc-tag" data-i18n="inc.karaoke">🎤 Караоке система</div>
+        <div class="inc-tag" data-i18n="inc.vat">🧾 НДС и налоги</div>
+        <div class="inc-tag" data-i18n="inc.cleaning">🧹 Уборка</div>
       </div>
     </div>
 
     <div class="pricing-cards">
       <div class="pricing-card featured">
-        <div class="pricing-name">Полдня</div>
+        <div class="pricing-name" data-i18n="pricing.half">Полдня</div>
         <div class="pricing-price" style="color:#fff">1 100 €</div>
-        <div class="pricing-per">4–5 часов</div>
+        <div class="pricing-per" data-i18n="pricing.halfper">4–5 часов</div>
       </div>
       <div class="pricing-card">
-        <div class="pricing-name">Полный день</div>
+        <div class="pricing-name" data-i18n="pricing.full">Полный день</div>
         <div class="pricing-price">1 800 €</div>
-        <div class="pricing-per">целый день</div>
+        <div class="pricing-per" data-i18n="pricing.fullper">целый день</div>
       </div>
     </div>
   </section>
 
   <!-- GALLERY -->
   <section class="section" style="padding-top:0">
-    <div class="section-label">Галерея</div>
+    <div class="section-label" data-i18n="gallery.label">Галерея</div>
     <h2 class="section-title">MarAmor — Intermare 37</h2>
     <div class="gallery-grid">
       <div class="gallery-item"><img src="img_11.jpg" alt="Яхта в порту" style="object-position:center 30%"></div>
@@ -524,7 +548,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
 
   <!-- LOCATION -->
   <section class="location-section" style="padding-top:0">
-    <div class="section-label">Где нас найти</div>
+    <div class="section-label" data-i18n="location.label">Где нас найти</div>
     <h2 class="section-title">Club Náutico de Calpe</h2>
     <div class="location-card">
       <div class="location-map-bg">
@@ -545,19 +569,19 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
         </div>
         <a href="https://www.google.com/maps/search/Club+Nautico+de+Calpe" class="btn-maps" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Открыть на карте
+          <span data-i18n="location.btn">Открыть на карте</span>
         </a>
       </div>
     </div>
   </section>
 
   <div class="cta-band">
-    <h2 class="cta-title">Готовы выйти в море?</h2>
-    <p class="cta-sub">Напишите нам в WhatsApp — ответим в течение нескольких минут и подберём удобное время.</p>
+    <h2 class="cta-title" data-i18n="home.cta.title">Готовы выйти в море?</h2>
+    <p class="cta-sub" data-i18n="home.cta.sub">Напишите нам в WhatsApp — ответим в течение нескольких минут и подберём удобное время.</p>
     <div class="cta-actions">
-      <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83." class="btn-wa" target="_blank" rel="noopener">
+      <a href="https://wa.me/34XXXXXXXXX" class="btn-wa wa-link" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Написать в WhatsApp
+        <span data-i18n="cta.btn">Написать в WhatsApp</span>
       </a>
     </div>
     <div class="cta-meta">
@@ -575,37 +599,37 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
     <img src="img_15.jpg" alt="Шампанское у морских пещер" class="hero-img" style="object-position:center 60%">
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-eyebrow">На борту MarAmor · Intermare 37</div>
-      <h1 class="hero-title">Вечеринка<br>на яхте</h1>
-      <p class="hero-sub">День рождения, девичник, корпоратив или просто незабываемый день с друзьями.</p>
+      <div class="hero-eyebrow" data-i18n="parties.hero.eyebrow">На борту MarAmor · Intermare 37</div>
+      <h1 class="hero-title" data-i18n-html="parties.hero.title">Вечеринка<br>на яхте</h1>
+      <p class="hero-sub" data-i18n="parties.hero.sub">День рождения, девичник, корпоратив или просто незабываемый день с друзьями.</p>
       <div class="hero-actions">
-        <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%B8%D0%BD%D0%BA%D1%83%20%D0%BD%D0%B0%20%D1%8F%D1%85%D1%82%D0%B5." class="btn-primary" target="_blank" rel="noopener">Забронировать</a>
+        <a href="https://wa.me/34XXXXXXXXX" class="btn-primary wa-link" target="_blank" rel="noopener" data-i18n="parties.hero.btn">Забронировать</a>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="section-label">Всё включено</div>
-    <h2 class="section-title">Настоящий олл-инклюзив</h2>
-    <p class="section-lead">Мы выходим из Club Náutico de Calpe и берём курс на живописные бухты Коста Бланка. Купание, загар, закуски и напитки — всё уже на борту.</p>
+    <div class="section-label" data-i18n="parties.inc.label">Всё включено</div>
+    <h2 class="section-title" data-i18n="parties.inc.title">Настоящий олл-инклюзив</h2>
+    <p class="section-lead" data-i18n="parties.inc.lead">Мы выходим из Club Náutico de Calpe и берём курс на живописные бухты Коста Бланка. Купание, загар, закуски и напитки — всё уже на борту.</p>
     <div class="includes-grid">
-      <div class="include-item"><div class="include-icon">🧑‍✈️</div><div class="include-title">Капитан</div><div class="include-desc">Профессиональный русскоговорящий капитан на весь день.</div></div>
-      <div class="include-item"><div class="include-icon">🍷</div><div class="include-title">Напитки</div><div class="include-desc">Алкогольные и безалкогольные напитки на весь круиз — уже на борту.</div></div>
-      <div class="include-item"><div class="include-icon">🧀</div><div class="include-title">Закуски</div><div class="include-desc">Лёгкие снеки и закуски включены в каждый тариф.</div></div>
-      <div class="include-item"><div class="include-icon">🤿</div><div class="include-title">Снорклинг</div><div class="include-desc">Маски и трубки на борту — прозрачное Средиземное море ждёт вас.</div></div>
-      <div class="include-item"><div class="include-icon">🏄</div><div class="include-title">SUP и водные лыжи</div><div class="include-desc">SUP и водные лыжи включены — исследуйте бухты самостоятельно.</div></div>
-      <div class="include-item"><div class="include-icon">🧾</div><div class="include-title">НДС и налоги</div><div class="include-desc">НДС, налоги и уборка включены. Топливо оплачивается отдельно.</div></div>
+      <div class="include-item"><div class="include-icon">🧑‍✈️</div><div class="include-title" data-i18n="pi.captain.t">Капитан</div><div class="include-desc" data-i18n="pi.captain.d">Профессиональный русскоговорящий капитан на весь день.</div></div>
+      <div class="include-item"><div class="include-icon">🍷</div><div class="include-title" data-i18n="pi.drinks.t">Напитки</div><div class="include-desc" data-i18n="pi.drinks.d">Алкогольные и безалкогольные напитки на весь круиз — уже на борту.</div></div>
+      <div class="include-item"><div class="include-icon">🧀</div><div class="include-title" data-i18n="pi.snacks.t">Закуски</div><div class="include-desc" data-i18n="pi.snacks.d">Лёгкие снеки и закуски включены в каждый тариф.</div></div>
+      <div class="include-item"><div class="include-icon">🤿</div><div class="include-title" data-i18n="pi.snorkel.t">Снорклинг</div><div class="include-desc" data-i18n="pi.snorkel.d">Маски и трубки на борту — прозрачное Средиземное море ждёт вас.</div></div>
+      <div class="include-item"><div class="include-icon">🏄</div><div class="include-title" data-i18n="pi.sup.t">SUP и водные лыжи</div><div class="include-desc" data-i18n="pi.sup.d">SUP и водные лыжи включены — исследуйте бухты самостоятельно.</div></div>
+      <div class="include-item"><div class="include-icon">🧾</div><div class="include-title" data-i18n="pi.vat.t">НДС и налоги</div><div class="include-desc" data-i18n="pi.vat.d">НДС, налоги и уборка включены. Топливо оплачивается отдельно.</div></div>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="section-label">Поводы</div>
-    <h2 class="section-title">Для любого праздника</h2>
+    <div class="section-label" data-i18n="parties.occ.label">Поводы</div>
+    <h2 class="section-title" data-i18n="parties.occ.title">Для любого праздника</h2>
     <div class="occasions-grid">
-      <div class="occasion-item"><div class="occasion-icon">🎂</div><div class="occasion-title">День рождения</div><div class="occasion-desc">Праздник прямо на волнах — подберём маршрут и сделаем день по-настоящему особенным.</div></div>
-      <div class="occasion-item"><div class="occasion-icon">💍</div><div class="occasion-title">Девичник / Мальчишник</div><div class="occasion-desc">Незабываемый день накануне свадьбы — море, солнце и лучшие фото в жизни.</div></div>
-      <div class="occasion-item"><div class="occasion-icon">🏢</div><div class="occasion-title">Корпоратив</div><div class="occasion-desc">Выездное мероприятие, которое запомнит вся команда. До 11 человек на борту.</div></div>
-      <div class="occasion-item"><div class="occasion-icon">🌅</div><div class="occasion-title">Прогулка на закате</div><div class="occasion-desc">Вечерний круиз вдоль скал — золотой час и Средиземное море.</div></div>
+      <div class="occasion-item"><div class="occasion-icon">🎂</div><div class="occasion-title" data-i18n="occ.bd.t">День рождения</div><div class="occasion-desc" data-i18n="occ.bd.d">Праздник прямо на волнах — подберём маршрут и сделаем день по-настоящему особенным.</div></div>
+      <div class="occasion-item"><div class="occasion-icon">💍</div><div class="occasion-title" data-i18n="occ.hen.t">Девичник / Мальчишник</div><div class="occasion-desc" data-i18n="occ.hen.d">Незабываемый день накануне свадьбы — море, солнце и лучшие фото в жизни.</div></div>
+      <div class="occasion-item"><div class="occasion-icon">🏢</div><div class="occasion-title" data-i18n="occ.corp.t">Корпоратив</div><div class="occasion-desc" data-i18n="occ.corp.d">Выездное мероприятие, которое запомнит вся команда. До 11 человек на борту.</div></div>
+      <div class="occasion-item"><div class="occasion-icon">🌅</div><div class="occasion-title" data-i18n="occ.sunset.t">Прогулка на закате</div><div class="occasion-desc" data-i18n="occ.sunset.d">Вечерний круиз вдоль скал — золотой час и Средиземное море.</div></div>
     </div>
   </section>
 
@@ -614,15 +638,15 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
     <div class="karaoke-block">
       <div class="karaoke-inner">
         <div class="karaoke-text">
-          <div class="section-label" style="color:var(--accent)">На борту · Эксклюзивно</div>
-          <h2 class="section-title" style="color:#fff">Караоке на яхте</h2>
-          <p style="font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.82);max-width:520px;margin-bottom:28px">Когда накупались — начинается настоящая вечеринка. Это не бар с очередями к микрофону и незнакомыми соседями. Только ваша компания, любимые хиты, профессиональное оборудование и мощный звук.</p>
-          <p style="font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.82);max-width:520px;margin-bottom:32px">Поддержка бек-вокалистки поможет раскрыть голос и спеть дуэтом с экспертом. Ваша яхта — ваша сцена: закат, огни и музыка до самого финального аккорда.</p>
+          <div class="section-label" style="color:var(--accent)" data-i18n="karaoke.label">На борту · Эксклюзивно</div>
+          <h2 class="section-title" style="color:#fff" data-i18n="karaoke.title">Караоке на яхте</h2>
+          <p style="font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.82);max-width:520px;margin-bottom:28px" data-i18n="karaoke.p1">Когда накупались — начинается настоящая вечеринка. Это не бар с очередями к микрофону и незнакомыми соседями. Только ваша компания, любимые хиты, профессиональное оборудование и мощный звук.</p>
+          <p style="font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.82);max-width:520px;margin-bottom:32px" data-i18n="karaoke.p2">Поддержка бек-вокалистки поможет раскрыть голос и спеть дуэтом с экспертом. Ваша яхта — ваша сцена: закат, огни и музыка до самого финального аккорда.</p>
           <div class="karaoke-features">
-            <div class="karaoke-feat"><span>🎤</span> Профессиональное оборудование</div>
-            <div class="karaoke-feat"><span>🎵</span> Мощный звук на открытой палубе</div>
-            <div class="karaoke-feat"><span>🎶</span> Поддержка бек-вокалистки</div>
-            <div class="karaoke-feat"><span>🌅</span> Пение на закате в открытом море</div>
+            <div class="karaoke-feat"><span>🎤</span> <span data-i18n="karaoke.f1">Профессиональное оборудование</span></div>
+            <div class="karaoke-feat"><span>🎵</span> <span data-i18n="karaoke.f2">Мощный звук на открытой палубе</span></div>
+            <div class="karaoke-feat"><span>🎶</span> <span data-i18n="karaoke.f3">Поддержка бек-вокалистки</span></div>
+            <div class="karaoke-feat"><span>🌅</span> <span data-i18n="karaoke.f4">Пение на закате в открытом море</span></div>
           </div>
         </div>
         <div class="karaoke-photo-wrap">
@@ -633,8 +657,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="section-label">Фотографии</div>
-    <h2 class="section-title">Как это выглядит</h2>
+    <div class="section-label" data-i18n="photos.label">Фотографии</div>
+    <h2 class="section-title" data-i18n="parties.photos.title">Как это выглядит</h2>
     <div class="gallery-grid">
       <div class="gallery-item"><img src="img_19.jpg" alt="Еда и вино у скал" style="object-position:center top"></div>
       <div class="gallery-item"><img src="img_15.jpg" alt="Шампанское у пещеры" style="object-position:center 60%"></div>
@@ -646,28 +670,28 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="section-label">MarAmor · Цены</div>
-    <h2 class="section-title">Все включено</h2>
+    <div class="section-label" data-i18n="parties.pricing.label">MarAmor · Цены</div>
+    <h2 class="section-title" data-i18n="pricing.title">Все включено</h2>
     <div class="pricing-cards">
-      <div class="pricing-card featured"><div class="pricing-name">Полдня</div><div class="pricing-price" style="color:#fff">1 100 €</div><div class="pricing-per">4–5 часов</div></div>
-      <div class="pricing-card"><div class="pricing-name">Полный день</div><div class="pricing-price">1 800 €</div><div class="pricing-per">целый день</div></div>
+      <div class="pricing-card featured"><div class="pricing-name" data-i18n="pricing.half">Полдня</div><div class="pricing-price" style="color:#fff">1 100 €</div><div class="pricing-per" data-i18n="pricing.halfper">4–5 часов</div></div>
+      <div class="pricing-card"><div class="pricing-name" data-i18n="pricing.full">Полный день</div><div class="pricing-price">1 800 €</div><div class="pricing-per" data-i18n="pricing.fullper">целый день</div></div>
     </div>
   </section>
 
   <div class="cta-band">
-    <h2 class="cta-title">Забронировать вечеринку</h2>
-    <p class="cta-sub">Расскажите нам о своём мероприятии — подберём маршрут и дату под вас.</p>
+    <h2 class="cta-title" data-i18n="parties.cta.title">Забронировать вечеринку</h2>
+    <p class="cta-sub" data-i18n="parties.cta.sub">Расскажите нам о своём мероприятии — подберём маршрут и дату под вас.</p>
     <div class="cta-actions">
-      <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%B8%D0%BD%D0%BA%D1%83%20%D0%BD%D0%B0%20%D1%8F%D1%85%D1%82%D0%B5." class="btn-wa" target="_blank" rel="noopener">
+      <a href="https://wa.me/34XXXXXXXXX" class="btn-wa wa-link" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Написать в WhatsApp
+        <span data-i18n="cta.btn">Написать в WhatsApp</span>
       </a>
     </div>
   </div>
 
 </div><!-- /parties -->
 
-<!-- ═══ FISHING ═══ -->
+<!-- ═══ FISHING (hidden) ═══ -->
 <div id="page-fishing" class="page" hidden>
 
   <section class="sub-hero">
@@ -678,7 +702,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
       <h1 class="hero-title">Морская<br>рыбалка</h1>
       <p class="hero-sub">Троллинг, донная рыбалка и снорклинг в Средиземном море — с опытным капитаном и всем снаряжением.</p>
       <div class="hero-actions">
-        <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83%20%D0%B4%D0%BB%D1%8F%20%D1%80%D1%8B%D0%B1%D0%B0%D0%BB%D0%BA%D0%B8." class="btn-primary" target="_blank" rel="noopener">Забронировать</a>
+        <a href="https://wa.me/34XXXXXXXXX" class="btn-primary wa-link" target="_blank" rel="noopener">Забронировать</a>
       </div>
     </div>
   </section>
@@ -691,21 +715,21 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
         <div class="fish-step-num">01</div>
         <div>
           <div class="fish-step-title">Троллинг</div>
-          <div class="fish-step-desc">Яхта идёт со скоростью 3–8 узлов, за кормой буксируют несколько снастей. Хорош для охоты за пелагической рыбой — луфарем, тунцом, скумбрией. Клёв непредсказуем, но когда тянет — незабываемо.</div>
+          <div class="fish-step-desc">Яхта идёт со скоростью 3–8 узлов, за кормой буксируют несколько снастей. Хорош для охоты за пелагической рыбой — луфарем, тунцом, скумбрией.</div>
         </div>
       </div>
       <div class="fish-step">
         <div class="fish-step-num">02</div>
         <div>
           <div class="fish-step-title">Донная рыбалка</div>
-          <div class="fish-step-desc">Яхта становится на якорь на глубине 20–100 м. Снасти опускают ко дну, где держится морской окунь, дорада и морской лещ. Лучший клёв на рассвете и в сумерках.</div>
+          <div class="fish-step-desc">Яхта становится на якорь на глубине 20–100 м. Снасти опускают ко дну, где держится морской окунь, дорада и морской лещ.</div>
         </div>
       </div>
       <div class="fish-step">
         <div class="fish-step-num">03</div>
         <div>
           <div class="fish-step-title">Снорклинг, SUP и водные лыжи</div>
-          <div class="fish-step-desc">После рыбалки — остановка в укромной бухте. Маски, трубки, SUP и водные лыжи включены. Прозрачная вода, подводный мир Средиземного моря и никакой спешки.</div>
+          <div class="fish-step-desc">После рыбалки — остановка в укромной бухте. Маски, трубки, SUP и водные лыжи включены.</div>
         </div>
       </div>
     </div>
@@ -717,7 +741,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
       <div>
         <div class="section-label">Что входит</div>
         <h2 class="section-title">Всё необходимое на борту</h2>
-        <p style="color:var(--fg-muted);line-height:1.8;margin-bottom:22px">Снасти, наживка, снаряжение — на борту. Вам остаётся только наслаждаться морем.</p>
+        <p style="color:var(--fg-muted);line-height:1.8;margin-bottom:22px">Снасти, наживка, снаряжение — на борту.</p>
         <ul class="checklist">
           <li>Удочки, катушки и снасти</li>
           <li>Наживка и приманки</li>
@@ -732,26 +756,12 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="section-label">Фотографии</div>
-    <h2 class="section-title">Море и маршруты</h2>
-    <div class="gallery-grid">
-      <div class="gallery-item"><img src="img_16.jpg" alt="Яхта у золотых скал"></div>
-      <div class="gallery-item"><img src="img_18.jpg" alt="Скальная арка над морем"></div>
-      <div class="gallery-item"><img src="img_17.jpg" alt="Яхта со стороны воды" style="object-position:center 40%"></div>
-      <div class="gallery-item"><img src="img_10.jpg" alt="Корма яхты в порту"></div>
-      <div class="gallery-item"><img src="img_1.jpg" alt="Борт яхты в порту"></div>
-      <div class="gallery-item"><img src="img_3.jpg" alt="Кабина с управлением"></div>
-    </div>
-  </section>
-
-  <!-- COOK YOUR CATCH -->
-  <section class="section" style="padding-top:0">
     <div class="cook-block">
       <div class="cook-inner">
         <div class="cook-emoji" aria-hidden="true">🐟🔥</div>
         <div class="section-label" style="color:var(--accent)">Финал дня · По желанию</div>
         <h2 class="section-title" style="color:var(--fg);margin-top:8px">Поймал — приготовил</h2>
-        <p style="font-size:1.05rem;line-height:1.8;color:var(--fg-muted);max-width:560px;margin:0 auto 24px">Лучший финал рыбалки — съесть свой улов прямо на борту. Если пожелаете, капитан поможет почистить и приготовить рыбу тут же на яхте: жареная дорада или луфарь, пойманный вами час назад, пахнет морем и вкусом победы.</p>
+        <p style="font-size:1.05rem;line-height:1.8;color:var(--fg-muted);max-width:560px;margin:0 auto 24px">Лучший финал рыбалки — съесть свой улов прямо на борту.</p>
         <div class="cook-tags">
           <div class="cook-tag">🎣 Свежий улов</div>
           <div class="cook-tag">🍳 Готовим на борту</div>
@@ -765,7 +775,6 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
   <section class="section" style="padding-top:0">
     <div class="section-label">MarAmor · Цены</div>
     <h2 class="section-title">Все включено</h2>
-    <p class="section-lead">Одна цена на весь день — рыбалка, снорклинг, SUP, водные лыжи и всё остальное уже включено. Топливо оплачивается отдельно.</p>
     <div class="pricing-cards">
       <div class="pricing-card featured"><div class="pricing-name">Полдня</div><div class="pricing-price" style="color:#fff">1 100 €</div><div class="pricing-per">4–5 часов</div></div>
       <div class="pricing-card"><div class="pricing-name">Полный день</div><div class="pricing-price">1 800 €</div><div class="pricing-per">целый день</div></div>
@@ -776,7 +785,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
     <h2 class="cta-title">Идём на рыбалку?</h2>
     <p class="cta-sub">Выберите дату — напишите нам и мы подберём лучшее время клёва.</p>
     <div class="cta-actions">
-      <a href="https://wa.me/34XXXXXXXXX?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%8F%D1%85%D1%82%D1%83%20%D0%B4%D0%BB%D1%8F%20%D1%80%D1%8B%D0%B1%D0%B0%D0%BB%D0%BA%D0%B8." class="btn-wa" target="_blank" rel="noopener">
+      <a href="https://wa.me/34XXXXXXXXX" class="btn-wa wa-link" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Написать в WhatsApp
       </a>
@@ -788,17 +797,251 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
-    <div class="footer-logo">Mar<span>Amor</span></div>
+    <div class="footer-logo"><img src="logo.png" alt="Dreamboat" style="height:28px;width:auto;display:block;opacity:.85"></div>
     <div class="footer-links">
-      <a onclick="nav('home')">Главная</a>
-      <a onclick="nav('parties')">Вечеринки</a>
+      <a onclick="nav('home')" data-i18n="nav.home">Главная</a>
+      <a onclick="nav('parties')" data-i18n="nav.parties">Вечеринки</a>
     </div>
   </div>
-  <div class="footer-copy">© 2024 MarAmor · Intermare 37 · Club Náutico de Calpe, Costa Blanca, España</div>
+  <div class="footer-copy">© 2025 MarAmor · Intermare 37 · Club Náutico de Calpe, Costa Blanca, España</div>
 </footer>
 
 <script>
 var PAGES=['home','parties','fishing'];
+var currentLang='ru';
+
+var T={
+  ru:{
+    'meta.title':'MarAmor — Аренда яхты · Кальпе · Коста Бланка',
+    'meta.desc':'Аренда яхты Intermare 37 (12 м) с капитаном в Кальпе, Коста Бланка. Всё включено: напитки, снорклинг, SUP, водные лыжи. Полдня от 1 100 €.',
+    'wa.msg':'Здравствуйте! Хочу арендовать яхту.',
+    'nav.home':'Главная','nav.parties':'Вечеринки',
+    'home.hero.eyebrow':'Аренда яхты · Кальпе · Коста Бланка',
+    'home.hero.title':'Ваш день<br>в открытом море',
+    'home.hero.sub':'Intermare 37 с капитаном — полный олл-инклюзив: напитки, снеки, снорклинг, SUP, водные лыжи и всё остальное уже включено. Топливо оплачивается отдельно.',
+    'home.hero.btn.book':'Забронировать в WhatsApp','home.hero.btn.more':'Узнать подробнее',
+    'home.services.label':'Что мы предлагаем','home.services.title':'Выберите своё приключение',
+    'home.services.lead':'Две программы на выбор — одна яхта, один экипаж, одна цена. Всё включено.',
+    'home.sc.label':'На борту','home.sc.title':'Вечеринки',
+    'home.sc.desc':'День рождения, девичник, корпоратив или просто отдых с друзьями.','home.sc.link':'Подробнее →',
+    'home.yacht.label':'О яхте',
+    'home.yacht.spec.length':'Длина','home.yacht.spec.guests':'Рекомендуемых гостей',
+    'home.yacht.spec.max':'Макс. пассажиров','home.yacht.spec.cabins':'Каюты',
+    'home.yacht.comfort.label':'Комфорт и оснащение',
+    'home.yacht.comfort.h3':'Итальянское качество на борту',
+    'home.yacht.comfort.p':'Просторная тиковая палуба для загара, закрытый салон с кожаными диванами, полностью оборудованный камбуз и каюта с двуспальной кроватью. Яхта готова для любого мероприятия.',
+    'home.check.1':'Капитан на весь день','home.check.2':'Алкогольные напитки включены',
+    'home.check.3':'Лёгкие закуски включены','home.check.4':'Снаряжение для снорклинга',
+    'home.check.5':'SUP и водные лыжи','home.check.6':'НДС, налоги и уборка',
+    'home.yacht.floorplan':'ПЛАН ПАЛУБЫ — INTERMARE 37',
+    'home.route.label':'Маршрут · Остановки','home.route.title':'Куда мы идём',
+    'home.route.lead':'Лучшие бухты и скалы Коста-Бланки — за один день на яхте. Капитан знает каждое место.',
+    'route.ifach.desc':'Скала-символ Коста-Бланки, 332 метра над морем. Снорклинг у подножия утёса среди рифов и средиземноморских рыб.','route.ifach.tag':'🤿 Снорклинг',
+    'route.toix.desc':'Дикий скалистый мыс с бирюзовой водой и полным отсутствием туристов. Идеальная якорная стоянка в тишине.','route.toix.tag':'⚓ Якорная стоянка',
+    'route.mascarat.desc':'Живописная бухта между известняковыми скалами. Кристально прозрачная вода — здесь видно дно на глубине десяти метров.','route.mascarat.tag':'🏊 Купание',
+    'route.portet.desc':'Тихая бухта с белым песком и изумрудной водой. Любимое место яхтсменов — пришвартоваться, нырнуть и забыть о времени.','route.portet.tag':'🏖 Пляж',
+    'route.moraig.desc':'Скрытая бухта с морской пещерой и арками в скале. Захватывающий снорклинг и самое фотогеничное место маршрута.','route.moraig.tag':'🤿 Пещера',
+    'route.altea.desc':'Белый городок на холме с куполами мозаики, видный с моря. Завершаем прогулку у рыбацкого порта — с бокалом и закатом.','route.altea.tag':'🌅 Закат',
+    'home.pricing.label':'MarAmor · Все цены','home.pricing.lead':'Одна цена на все виды прогулок — без скрытых доплат. В стоимость входит всё. По желанию вы можете принести свою еду и напитки на борт.',
+    'pricing.title':'Все включено','pricing.badge':'✓ Включено в каждый тариф',
+    'pricing.half':'Полдня','pricing.halfper':'4–5 часов','pricing.full':'Полный день','pricing.fullper':'целый день',
+    'inc.captain':'🧑‍✈️ Капитан','inc.drinks':'🍷 Алкогольные напитки','inc.snacks':'🧀 Лёгкие закуски',
+    'inc.snorkel':'🤿 Снорклинг','inc.sup':'🏄 SUP и водные лыжи','inc.karaoke':'🎤 Караоке система',
+    'inc.vat':'🧾 НДС и налоги','inc.cleaning':'🧹 Уборка',
+    'gallery.label':'Галерея','location.label':'Где нас найти','location.btn':'Открыть на карте',
+    'home.cta.title':'Готовы выйти в море?',
+    'home.cta.sub':'Напишите нам в WhatsApp — ответим в течение нескольких минут и подберём удобное время.',
+    'cta.btn':'Написать в WhatsApp',
+    'parties.hero.eyebrow':'На борту MarAmor · Intermare 37',
+    'parties.hero.title':'Вечеринка<br>на яхте',
+    'parties.hero.sub':'День рождения, девичник, корпоратив или просто незабываемый день с друзьями.',
+    'parties.hero.btn':'Забронировать',
+    'parties.inc.label':'Всё включено','parties.inc.title':'Настоящий олл-инклюзив',
+    'parties.inc.lead':'Мы выходим из Club Náutico de Calpe и берём курс на живописные бухты Коста Бланка. Купание, загар, закуски и напитки — всё уже на борту.',
+    'pi.captain.t':'Капитан','pi.captain.d':'Профессиональный русскоговорящий капитан на весь день.',
+    'pi.drinks.t':'Напитки','pi.drinks.d':'Алкогольные и безалкогольные напитки на весь круиз — уже на борту.',
+    'pi.snacks.t':'Закуски','pi.snacks.d':'Лёгкие снеки и закуски включены в каждый тариф.',
+    'pi.snorkel.t':'Снорклинг','pi.snorkel.d':'Маски и трубки на борту — прозрачное Средиземное море ждёт вас.',
+    'pi.sup.t':'SUP и водные лыжи','pi.sup.d':'SUP и водные лыжи включены — исследуйте бухты самостоятельно.',
+    'pi.vat.t':'НДС и налоги','pi.vat.d':'НДС, налоги и уборка включены. Топливо оплачивается отдельно.',
+    'parties.occ.label':'Поводы','parties.occ.title':'Для любого праздника',
+    'occ.bd.t':'День рождения','occ.bd.d':'Праздник прямо на волнах — подберём маршрут и сделаем день по-настоящему особенным.',
+    'occ.hen.t':'Девичник / Мальчишник','occ.hen.d':'Незабываемый день накануне свадьбы — море, солнце и лучшие фото в жизни.',
+    'occ.corp.t':'Корпоратив','occ.corp.d':'Выездное мероприятие, которое запомнит вся команда. До 11 человек на борту.',
+    'occ.sunset.t':'Прогулка на закате','occ.sunset.d':'Вечерний круиз вдоль скал — золотой час и Средиземное море.',
+    'karaoke.label':'На борту · Эксклюзивно','karaoke.title':'Караоке на яхте',
+    'karaoke.p1':'Когда накупались — начинается настоящая вечеринка. Это не бар с очередями к микрофону и незнакомыми соседями. Только ваша компания, любимые хиты, профессиональное оборудование и мощный звук.',
+    'karaoke.p2':'Поддержка бек-вокалистки поможет раскрыть голос и спеть дуэтом с экспертом. Ваша яхта — ваша сцена: закат, огни и музыка до самого финального аккорда.',
+    'karaoke.f1':'Профессиональное оборудование','karaoke.f2':'Мощный звук на открытой палубе',
+    'karaoke.f3':'Поддержка бек-вокалистки','karaoke.f4':'Пение на закате в открытом море',
+    'photos.label':'Фотографии','parties.photos.title':'Как это выглядит',
+    'parties.pricing.label':'MarAmor · Цены',
+    'parties.cta.title':'Забронировать вечеринку',
+    'parties.cta.sub':'Расскажите нам о своём мероприятии — подберём маршрут и дату под вас.'
+  },
+  en:{
+    'meta.title':'MarAmor — Yacht Charter · Calpe · Costa Blanca',
+    'meta.desc':'Yacht charter Intermare 37 (12m) with captain in Calpe, Costa Blanca. All-inclusive: drinks, snorkeling, SUP, water skis. Half day from €1,100.',
+    'wa.msg':'Hello! I would like to book a yacht.',
+    'nav.home':'Home','nav.parties':'Parties',
+    'home.hero.eyebrow':'Yacht Charter · Calpe · Costa Blanca',
+    'home.hero.title':'Your Day<br>at Sea',
+    'home.hero.sub':'Intermare 37 with captain — all-inclusive: drinks, snacks, snorkeling, SUP, water skis and everything else included. Fuel is paid separately.',
+    'home.hero.btn.book':'Book on WhatsApp','home.hero.btn.more':'Learn more',
+    'home.services.label':'What We Offer','home.services.title':'Choose Your Adventure',
+    'home.services.lead':'Two programs to choose from — one yacht, one crew, one price. All inclusive.',
+    'home.sc.label':'On Board','home.sc.title':'Parties',
+    'home.sc.desc':'Birthday, bachelorette, corporate event or just a fun day with friends.','home.sc.link':'Learn more →',
+    'home.yacht.label':'About the Yacht',
+    'home.yacht.spec.length':'Length','home.yacht.spec.guests':'Recommended guests',
+    'home.yacht.spec.max':'Max. passengers','home.yacht.spec.cabins':'Cabins',
+    'home.yacht.comfort.label':'Comfort & Equipment',
+    'home.yacht.comfort.h3':'Italian Quality on Board',
+    'home.yacht.comfort.p':'Spacious teak deck for sunbathing, enclosed saloon with leather sofas, fully equipped galley and cabin with double bed. The yacht is ready for any occasion.',
+    'home.check.1':'Captain for the day','home.check.2':'Alcoholic beverages included',
+    'home.check.3':'Light snacks included','home.check.4':'Snorkeling equipment',
+    'home.check.5':'SUP & water skis','home.check.6':'VAT, taxes & cleaning',
+    'home.yacht.floorplan':'DECK PLAN — INTERMARE 37',
+    'home.route.label':'Route · Stops','home.route.title':'Where We Go',
+    'home.route.lead':'The best coves and cliffs of Costa Blanca — in one day on a yacht. The captain knows every spot.',
+    'route.ifach.desc':'The iconic rock of Costa Blanca, 332 meters above sea level. Snorkeling at the base of the cliff among reefs and Mediterranean fish.','route.ifach.tag':'🤿 Snorkeling',
+    'route.toix.desc':'A wild rocky cape with turquoise water and no tourists in sight. Perfect quiet anchorage.','route.toix.tag':'⚓ Anchorage',
+    'route.mascarat.desc':'A scenic cove between limestone cliffs. Crystal clear water — you can see the bottom at ten meters depth.','route.mascarat.tag':'🏊 Swimming',
+    'route.portet.desc':'A quiet cove with white sand and emerald water. A favorite spot for sailors — moor up, dive in and forget the time.','route.portet.tag':'🏖 Beach',
+    'route.moraig.desc':'A hidden cove with a sea cave and arches in the rock. Breathtaking snorkeling and the most photogenic spot on the route.','route.moraig.tag':'🤿 Cave',
+    'route.altea.desc':'A white hilltop town with mosaic domes, visible from the sea. We end the trip at the fishing port — with a glass of wine and the sunset.','route.altea.tag':'🌅 Sunset',
+    'home.pricing.label':'MarAmor · Pricing','home.pricing.lead':'One price for all trips — no hidden fees. Everything included. You are welcome to bring your own food and drinks on board.',
+    'pricing.title':'All Inclusive','pricing.badge':'✓ Included in every rate',
+    'pricing.half':'Half Day','pricing.halfper':'4–5 hours','pricing.full':'Full Day','pricing.fullper':'full day',
+    'inc.captain':'🧑‍✈️ Captain','inc.drinks':'🍷 Alcoholic beverages','inc.snacks':'🧀 Light snacks',
+    'inc.snorkel':'🤿 Snorkeling','inc.sup':'🏄 SUP & water skis','inc.karaoke':'🎤 Karaoke system',
+    'inc.vat':'🧾 VAT & taxes','inc.cleaning':'🧹 Cleaning',
+    'gallery.label':'Gallery','location.label':'Where to Find Us','location.btn':'Open in Maps',
+    'home.cta.title':'Ready to Set Sail?',
+    'home.cta.sub':'Message us on WhatsApp — we\'ll reply within minutes and find a convenient time for you.',
+    'cta.btn':'Message on WhatsApp',
+    'parties.hero.eyebrow':'On Board MarAmor · Intermare 37',
+    'parties.hero.title':'Yacht<br>Party',
+    'parties.hero.sub':'Birthday, bachelorette, corporate event or simply an unforgettable day with friends.',
+    'parties.hero.btn':'Book Now',
+    'parties.inc.label':'All Inclusive','parties.inc.title':'True All-Inclusive',
+    'parties.inc.lead':'We depart from Club Náutico de Calpe and head to the scenic coves of Costa Blanca. Swimming, sunbathing, snacks and drinks — it\'s all already on board.',
+    'pi.captain.t':'Captain','pi.captain.d':'Professional Russian-speaking captain for the whole day.',
+    'pi.drinks.t':'Drinks','pi.drinks.d':'Alcoholic and non-alcoholic drinks throughout the cruise — already on board.',
+    'pi.snacks.t':'Snacks','pi.snacks.d':'Light snacks included in every rate.',
+    'pi.snorkel.t':'Snorkeling','pi.snorkel.d':'Masks and snorkels on board — the crystal-clear Mediterranean is waiting for you.',
+    'pi.sup.t':'SUP & Water Skis','pi.sup.d':'SUP and water skis included — explore the coves on your own.',
+    'pi.vat.t':'VAT & Taxes','pi.vat.d':'VAT, taxes and cleaning included. Fuel is paid separately.',
+    'parties.occ.label':'Occasions','parties.occ.title':'For Any Celebration',
+    'occ.bd.t':'Birthday','occ.bd.d':'A celebration right on the waves — we\'ll plan the route and make the day truly special.',
+    'occ.hen.t':'Hen / Stag Party','occ.hen.d':'An unforgettable day before the wedding — sea, sun and the best photos of your life.',
+    'occ.corp.t':'Corporate','occ.corp.d':'A team outing everyone will remember. Up to 11 people on board.',
+    'occ.sunset.t':'Sunset Cruise','occ.sunset.d':'An evening cruise along the cliffs — golden hour and the Mediterranean sea.',
+    'karaoke.label':'On Board · Exclusive','karaoke.title':'Karaoke on the Yacht',
+    'karaoke.p1':'After swimming, the real party begins. This isn\'t a bar with queues for the microphone and strangers around you. Just your group, your favorite hits, professional equipment and powerful sound.',
+    'karaoke.p2':'A backing vocalist will help you find your voice and sing a duet with an expert. Your yacht — your stage: the sunset, the lights and the music until the final chord.',
+    'karaoke.f1':'Professional equipment','karaoke.f2':'Powerful sound on the open deck',
+    'karaoke.f3':'Backing vocalist support','karaoke.f4':'Singing at sunset on the open sea',
+    'photos.label':'Photos','parties.photos.title':'What It Looks Like',
+    'parties.pricing.label':'MarAmor · Pricing',
+    'parties.cta.title':'Book a Party',
+    'parties.cta.sub':'Tell us about your event — we\'ll find the perfect route and date for you.'
+  },
+  es:{
+    'meta.title':'MarAmor — Alquiler de Yate · Calpe · Costa Blanca',
+    'meta.desc':'Alquiler de yate Intermare 37 (12m) con capitán en Calpe, Costa Blanca. Todo incluido: bebidas, snorkel, SUP, esquí acuático. Medio día desde 1.100 €.',
+    'wa.msg':'¡Hola! Me gustaría reservar un yate.',
+    'nav.home':'Inicio','nav.parties':'Fiestas',
+    'home.hero.eyebrow':'Alquiler de Yate · Calpe · Costa Blanca',
+    'home.hero.title':'Tu Día<br>en el Mar',
+    'home.hero.sub':'Intermare 37 con capitán — todo incluido: bebidas, snacks, snorkel, SUP, esquí acuático y todo lo demás incluido. El combustible se paga aparte.',
+    'home.hero.btn.book':'Reservar por WhatsApp','home.hero.btn.more':'Saber más',
+    'home.services.label':'Lo que Ofrecemos','home.services.title':'Elige tu Aventura',
+    'home.services.lead':'Dos programas para elegir — un yate, una tripulación, un precio. Todo incluido.',
+    'home.sc.label':'A Bordo','home.sc.title':'Fiestas',
+    'home.sc.desc':'Cumpleaños, despedida de soltera, evento corporativo o simplemente un día divertido con amigos.','home.sc.link':'Más →',
+    'home.yacht.label':'Sobre el Yate',
+    'home.yacht.spec.length':'Eslora','home.yacht.spec.guests':'Pasajeros recomendados',
+    'home.yacht.spec.max':'Máx. pasajeros','home.yacht.spec.cabins':'Camarotes',
+    'home.yacht.comfort.label':'Confort y Equipamiento',
+    'home.yacht.comfort.h3':'Calidad Italiana a Bordo',
+    'home.yacht.comfort.p':'Amplia cubierta de teca para tomar el sol, salón cerrado con sofás de cuero, cocina completamente equipada y camarote con cama doble. El yate está listo para cualquier ocasión.',
+    'home.check.1':'Capitán todo el día','home.check.2':'Bebidas alcohólicas incluidas',
+    'home.check.3':'Snacks ligeros incluidos','home.check.4':'Equipo de snorkel',
+    'home.check.5':'SUP y esquí acuático','home.check.6':'IVA, impuestos y limpieza',
+    'home.yacht.floorplan':'PLANO DE CUBIERTA — INTERMARE 37',
+    'home.route.label':'Ruta · Paradas','home.route.title':'Adónde Vamos',
+    'home.route.lead':'Las mejores calas y acantilados de la Costa Blanca — en un día en yate. El capitán conoce cada lugar.',
+    'route.ifach.desc':'La roca símbolo de la Costa Blanca, 332 metros sobre el mar. Snorkel al pie del acantilado entre arrecifes y peces mediterráneos.','route.ifach.tag':'🤿 Snorkel',
+    'route.toix.desc':'Un cabo rocoso salvaje con agua turquesa y sin turistas. Fondeadero tranquilo y perfecto.','route.toix.tag':'⚓ Fondeo',
+    'route.mascarat.desc':'Una pintoresca cala entre acantilados de caliza. Agua cristalina — se ve el fondo a diez metros de profundidad.','route.mascarat.tag':'🏊 Baño',
+    'route.portet.desc':'Una cala tranquila con arena blanca y agua esmeralda. El lugar favorito de los navegantes — atracar, bucear y olvidar el tiempo.','route.portet.tag':'🏖 Playa',
+    'route.moraig.desc':'Una cala escondida con una cueva marina y arcos en la roca. Snorkel impresionante y el lugar más fotogénico de la ruta.','route.moraig.tag':'🤿 Cueva',
+    'route.altea.desc':'Un pueblo blanco en la colina con cúpulas de mosaico, visible desde el mar. Terminamos el paseo en el puerto pesquero — con una copa y el atardecer.','route.altea.tag':'🌅 Atardecer',
+    'home.pricing.label':'MarAmor · Precios','home.pricing.lead':'Un precio para todos los tipos de paseos — sin cargos ocultos. Todo incluido. Puedes traer tu propia comida y bebidas a bordo.',
+    'pricing.title':'Todo Incluido','pricing.badge':'✓ Incluido en cada tarifa',
+    'pricing.half':'Medio Día','pricing.halfper':'4–5 horas','pricing.full':'Día Completo','pricing.fullper':'día completo',
+    'inc.captain':'🧑‍✈️ Capitán','inc.drinks':'🍷 Bebidas alcohólicas','inc.snacks':'🧀 Snacks ligeros',
+    'inc.snorkel':'🤿 Snorkel','inc.sup':'🏄 SUP y esquí acuático','inc.karaoke':'🎤 Sistema de karaoke',
+    'inc.vat':'🧾 IVA e impuestos','inc.cleaning':'🧹 Limpieza',
+    'gallery.label':'Galería','location.label':'Cómo Encontrarnos','location.btn':'Abrir en el Mapa',
+    'home.cta.title':'¿Listos para Zarpar?',
+    'home.cta.sub':'Escríbenos por WhatsApp — responderemos en minutos y encontraremos una hora conveniente.',
+    'cta.btn':'Escribir por WhatsApp',
+    'parties.hero.eyebrow':'A Bordo de MarAmor · Intermare 37',
+    'parties.hero.title':'Fiesta<br>en Yate',
+    'parties.hero.sub':'Cumpleaños, despedida de soltera, evento corporativo o simplemente un día inolvidable con amigos.',
+    'parties.hero.btn':'Reservar',
+    'parties.inc.label':'Todo Incluido','parties.inc.title':'Todo Incluido de Verdad',
+    'parties.inc.lead':'Salimos del Club Náutico de Calpe y ponemos rumbo a las pintorescas calas de la Costa Blanca. Baño, sol, snacks y bebidas — todo ya está a bordo.',
+    'pi.captain.t':'Capitán','pi.captain.d':'Capitán profesional de habla rusa durante todo el día.',
+    'pi.drinks.t':'Bebidas','pi.drinks.d':'Bebidas alcohólicas y sin alcohol durante todo el crucero — ya a bordo.',
+    'pi.snacks.t':'Snacks','pi.snacks.d':'Snacks ligeros incluidos en cada tarifa.',
+    'pi.snorkel.t':'Snorkel','pi.snorkel.d':'Máscaras y tubos a bordo — el cristalino Mediterráneo te espera.',
+    'pi.sup.t':'SUP y Esquí Acuático','pi.sup.d':'SUP y esquí acuático incluidos — explora las calas por tu cuenta.',
+    'pi.vat.t':'IVA e Impuestos','pi.vat.d':'IVA, impuestos y limpieza incluidos. El combustible se paga aparte.',
+    'parties.occ.label':'Ocasiones','parties.occ.title':'Para Cualquier Celebración',
+    'occ.bd.t':'Cumpleaños','occ.bd.d':'Una celebración sobre las olas — planificaremos la ruta y haremos el día verdaderamente especial.',
+    'occ.hen.t':'Despedida de Soltera/Soltero','occ.hen.d':'Un día inolvidable antes de la boda — mar, sol y las mejores fotos de tu vida.',
+    'occ.corp.t':'Corporativo','occ.corp.d':'Una excursión de equipo que todos recordarán. Hasta 11 personas a bordo.',
+    'occ.sunset.t':'Paseo al Atardecer','occ.sunset.d':'Un crucero vespertino a lo largo de los acantilados — hora dorada y el mar Mediterráneo.',
+    'karaoke.label':'A Bordo · Exclusivo','karaoke.title':'Karaoke en el Yate',
+    'karaoke.p1':'Después de bañarse, comienza la verdadera fiesta. No es un bar con colas para el micrófono y extraños alrededor. Solo tu grupo, tus canciones favoritas, equipo profesional y sonido potente.',
+    'karaoke.p2':'Una vocalista de apoyo te ayudará a encontrar tu voz y cantar un dueto con una experta. Tu yate — tu escenario: el atardecer, las luces y la música hasta el acorde final.',
+    'karaoke.f1':'Equipo profesional','karaoke.f2':'Sonido potente en cubierta abierta',
+    'karaoke.f3':'Apoyo de vocalista','karaoke.f4':'Cantar al atardecer en mar abierto',
+    'photos.label':'Fotos','parties.photos.title':'Cómo Se Ve',
+    'parties.pricing.label':'MarAmor · Precios',
+    'parties.cta.title':'Reservar una Fiesta',
+    'parties.cta.sub':'Cuéntanos sobre tu evento — encontraremos la ruta y fecha perfectas para ti.'
+  }
+};
+
+function setLang(lang){
+  if(!T[lang])return;
+  currentLang=lang;
+  try{localStorage.setItem('maramor-lang',lang);}catch(e){}
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var key=el.getAttribute('data-i18n');
+    if(T[lang][key]!==undefined)el.textContent=T[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+    var key=el.getAttribute('data-i18n-html');
+    if(T[lang][key]!==undefined)el.innerHTML=T[lang][key];
+  });
+  var msg=encodeURIComponent(T[lang]['wa.msg']||'');
+  document.querySelectorAll('a.wa-link').forEach(function(el){
+    el.href='https://wa.me/34XXXXXXXXX?text='+msg;
+  });
+  document.title=T[lang]['meta.title']||document.title;
+  var desc=document.querySelector('meta[name="description"]');
+  if(desc&&T[lang]['meta.desc'])desc.content=T[lang]['meta.desc'];
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.classList.toggle('active',btn.getAttribute('data-lang')===lang);
+  });
+  try{document.documentElement.lang=lang;}catch(e){}
+}
+
 function nav(page){
   if(!PAGES.includes(page))page='home';
   PAGES.forEach(function(p){
@@ -831,5 +1074,8 @@ window.addEventListener('popstate',initFromHash);
 document.querySelectorAll('[tabindex="0"][onclick],[tabindex="0"][role="button"]').forEach(function(el){
   el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}});
 });
+var savedLang='ru';
+try{savedLang=localStorage.getItem('maramor-lang')||'ru';}catch(e){}
+setLang(savedLang);
 initFromHash();
 </script>
